@@ -1,0 +1,454 @@
+/* Pro-Fit Management System Styles - Based on profitcenter.com.mx */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+  background: var(--profit-bg-secondary);
+}
+
+/* Left Sidebar */
+.sidebar {
+  width: 280px;
+  background: var(--profit-gradient-dark);
+  color: var(--profit-text-white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--profit-shadow-lg);
+  position: fixed;
+  height: 100vh;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--profit-orange-primary);
+  background: var(--profit-gradient-primary);
+}
+
+.logo {
+  text-align: center;
+}
+
+.logo .icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--profit-text-white);
+}
+
+.logo .subtitle {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-weight: 300;
+  color: var(--profit-text-white);
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin: 0.25rem 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  color: var(--profit-gray-lighter);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-radius: 0;
+  position: relative;
+  font-weight: 500;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--profit-text-white);
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  background: rgba(255, 107, 53, 0.2);
+  color: var(--profit-text-white);
+  border-right: 4px solid var(--profit-orange-primary);
+}
+
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--profit-orange-primary);
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* Accordion Styles */
+.accordion-item {
+  position: relative;
+}
+
+.accordion-toggle {
+  justify-content: space-between;
+}
+
+.accordion-toggle .accordion-arrow {
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+  color: var(--profit-gray-lighter);
+  margin-left: auto;
+}
+
+.accordion-toggle .accordion-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.accordion-toggle.active .accordion-arrow {
+  color: var(--profit-text-white);
+}
+
+.accordion-submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  max-height: 0;
+  background: rgba(0, 0, 0, 0.2);
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.accordion-submenu.open {
+  max-height: 500px;
+  padding: 0.5rem 0;
+}
+
+.submenu-item {
+  margin: 0;
+}
+
+.submenu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem 0.75rem 3rem;
+  color: var(--profit-gray-lighter);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  font-weight: 400;
+  position: relative;
+}
+
+.submenu-link:hover {
+  background: rgba(255, 107, 53, 0.15);
+  color: var(--profit-text-white);
+  transform: translateX(8px);
+}
+
+.submenu-link.active {
+  background: rgba(255, 107, 53, 0.25);
+  color: var(--profit-text-white);
+  border-right: 3px solid var(--profit-orange-primary);
+}
+
+.submenu-link.active::before {
+  content: '';
+  position: absolute;
+  left: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--profit-orange-primary);
+}
+
+.submenu-icon {
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--profit-orange-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--profit-text-white);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--profit-text-white);
+}
+
+.user-role {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  color: var(--profit-gray-lighter);
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+  flex: 1;
+  margin-left: 280px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Top Header */
+.top-header {
+  background: var(--profit-bg-primary);
+  border-bottom: 1px solid var(--profit-border-light);
+  box-shadow: var(--profit-shadow-sm);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  max-width: 100%;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--profit-text-primary);
+  background: var(--profit-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.current-time {
+  font-size: 0.9rem;
+  color: var(--profit-text-muted);
+  font-weight: 500;
+}
+
+.notification-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--profit-text-secondary);
+}
+
+.notification-btn:hover {
+  background: var(--profit-bg-secondary);
+  color: var(--profit-orange-primary);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  background: var(--profit-bg-secondary);
+  overflow-y: auto;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .header-content {
+    padding: 1rem;
+  }
+
+  .page-title {
+    font-size: 1.25rem;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .accordion-submenu.open {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .logo h2 {
+    font-size: 1.5rem;
+  }
+
+  .nav-link {
+    padding: 1rem 1.5rem;
+  }
+
+  .submenu-link {
+    padding: 0.75rem 1.25rem 0.75rem 2.75rem;
+  }
+
+  .header-actions {
+    gap: 0.5rem;
+  }
+
+  .current-time {
+    display: none;
+  }
+}
+
+/* Custom Scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 53, 0.5);
+  border-radius: 2px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--profit-orange-primary);
+}
+
+/* Additional ProFit specific styling */
+.profit-brand-text {
+  background: var(--profit-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.profit-accent-border {
+  border-left: 4px solid var(--profit-orange-primary);
+}
+
+.profit-hover-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--profit-shadow-lg);
+  border-color: var(--profit-orange-primary);
+}
+
+.profit-button-orange {
+  background: var(--profit-gradient-primary);
+  color: var(--profit-text-white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profit-button-orange:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--profit-shadow-md);
+  color: var(--profit-text-white);
+}
+
+.profit-status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profit-status-active {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--profit-success);
+}
+
+.profit-status-inactive {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--profit-error);
+}
+
+.profit-status-pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--profit-warning);
+}

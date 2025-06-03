@@ -1,0 +1,353 @@
+.dashboard {
+  display: grid;
+  gap: 2rem;
+  padding: 0;
+}
+
+/* Welcome Section */
+.welcome-section {
+  background: var(--profit-gradient-primary);
+  color: var(--profit-text-white);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--profit-shadow-md);
+}
+
+.welcome-section h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--profit-text-white);
+}
+
+.welcome-section p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1.1rem;
+  color: var(--profit-text-white);
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background: var(--profit-bg-primary);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--profit-shadow-sm);
+  border: 1px solid var(--profit-border-light);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--profit-shadow-md);
+  border-color: var(--profit-orange-primary);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-blue .stat-icon {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--profit-orange-primary);
+}
+
+.stat-green .stat-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--profit-success);
+}
+
+.stat-purple .stat-icon {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--profit-warning);
+}
+
+.stat-red .stat-icon {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--profit-error);
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  margin: 0 0 0.25rem 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--profit-text-primary);
+}
+
+.stat-title {
+  margin: 0 0 0.5rem 0;
+  color: var(--profit-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.stat-change {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.stat-change.positive {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--profit-success);
+}
+
+/* Quick Actions */
+.quick-actions {
+  background: var(--profit-bg-primary);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--profit-shadow-sm);
+  border: 1px solid var(--profit-border-light);
+}
+
+.quick-actions h3 {
+  margin: 0 0 1.5rem 0;
+  color: var(--profit-text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.action-btn {
+  background: var(--profit-bg-secondary);
+  border: 1px solid var(--profit-border-light);
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  color: var(--profit-text-primary);
+}
+
+.action-btn:hover {
+  background: var(--profit-gradient-primary);
+  color: var(--profit-text-white);
+  transform: translateY(-2px);
+  box-shadow: var(--profit-shadow-md);
+  border-color: var(--profit-orange-primary);
+}
+
+.action-icon {
+  font-size: 1.5rem;
+}
+
+.action-btn span {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Recent Activity */
+.recent-activity {
+  background: var(--profit-bg-primary);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--profit-shadow-sm);
+  border: 1px solid var(--profit-border-light);
+}
+
+.recent-activity h3 {
+  margin: 0 0 1.5rem 0;
+  color: var(--profit-text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--profit-bg-secondary);
+  border-radius: 8px;
+  border-left: 4px solid var(--profit-orange-primary);
+  transition: all 0.3s ease;
+}
+
+.activity-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--profit-shadow-sm);
+}
+
+.activity-icon {
+  font-size: 1.25rem;
+  padding: 0.5rem;
+  background: var(--profit-bg-primary);
+  border-radius: 6px;
+  min-width: 40px;
+  text-align: center;
+  color: var(--profit-orange-primary);
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-message {
+  margin: 0 0 0.25rem 0;
+  font-weight: 500;
+  color: var(--profit-text-primary);
+  font-size: 0.9rem;
+}
+
+.activity-time {
+  font-size: 0.8rem;
+  color: var(--profit-text-muted);
+}
+
+/* Schedule Overview */
+.schedule-overview {
+  background: var(--profit-bg-primary);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--profit-shadow-sm);
+  border: 1px solid var(--profit-border-light);
+}
+
+.schedule-overview h3 {
+  margin: 0 0 1.5rem 0;
+  color: var(--profit-text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.schedule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--profit-bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--profit-border-light);
+  transition: all 0.3s ease;
+}
+
+.schedule-item:hover {
+  border-color: var(--profit-orange-primary);
+  box-shadow: var(--profit-shadow-sm);
+}
+
+.schedule-time {
+  font-weight: 600;
+  color: var(--profit-orange-primary);
+  font-size: 0.9rem;
+}
+
+.schedule-activity {
+  color: var(--profit-text-primary);
+  font-size: 0.9rem;
+}
+
+/* ProFit Dashboard Specific Classes */
+.profit-stat-highlight {
+  border-left: 4px solid var(--profit-orange-primary);
+}
+
+.profit-action-primary {
+  background: var(--profit-gradient-primary);
+  color: var(--profit-text-white);
+}
+
+.profit-action-primary:hover {
+  background: var(--profit-orange-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--profit-shadow-lg);
+}
+
+.profit-schedule-active {
+  background: rgba(255, 107, 53, 0.05);
+  border-color: var(--profit-orange-primary);
+}
+
+.profit-schedule-active .schedule-time {
+  background: var(--profit-orange-primary);
+  color: var(--profit-text-white);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .dashboard {
+    gap: 1.5rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .welcome-section {
+    padding: 1.5rem;
+  }
+
+  .welcome-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .stat-card {
+    padding: 1.25rem;
+  }
+
+  .stat-value {
+    font-size: 1.75rem;
+  }
+
+  .quick-actions,
+  .recent-activity,
+  .schedule-overview {
+    padding: 1.5rem;
+  }
+
+  .schedule-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+} 

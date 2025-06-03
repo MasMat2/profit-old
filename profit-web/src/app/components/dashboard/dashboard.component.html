@@ -1,0 +1,79 @@
+<div class="dashboard">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <h2>Bienvenido al Panel de Control</h2>
+    <p>Centro integral de salud que combina ejercicio, nutrición y rehabilitación</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card profit-stat-highlight" *ngFor="let stat of stats" [class]="'stat-' + stat.color">
+      <div class="stat-icon">{{ stat.icon }}</div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ stat.value }}</h3>
+        <p class="stat-title">{{ stat.title }}</p>
+        <span class="stat-change positive">{{ stat.change }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h3 class="profit-brand-text">Acciones Rápidas</h3>
+    <div class="actions-grid">
+      <button class="action-btn profit-action-primary">
+        <i class="action-icon">👤</i>
+        <span>Nuevo Miembro</span>
+      </button>
+      <button class="action-btn">
+        <i class="action-icon">📅</i>
+        <span>Agendar Cita</span>
+      </button>
+      <button class="action-btn">
+        <i class="action-icon">💳</i>
+        <span>Registrar Pago</span>
+      </button>
+      <button class="action-btn">
+        <i class="action-icon">📊</i>
+        <span>Ver Reportes</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="recent-activity">
+    <h3 class="profit-brand-text">Actividad Reciente</h3>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let activity of recentActivities">
+        <div class="activity-icon">{{ activity.icon }}</div>
+        <div class="activity-content">
+          <p class="activity-message">{{ activity.message }}</p>
+          <span class="activity-time">{{ activity.time }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedule Overview -->
+  <div class="schedule-overview">
+    <h3 class="profit-brand-text">Horarios de Hoy</h3>
+    <div class="schedule-card">
+      <div class="schedule-item profit-schedule-active">
+        <span class="schedule-time">08:00 - 10:00</span>
+        <span class="schedule-activity">Rehabilitación - Dr. Martínez</span>
+      </div>
+      <div class="schedule-item">
+        <span class="schedule-time">10:00 - 12:00</span>
+        <span class="schedule-activity">Consultas Nutricionales</span>
+      </div>
+      <div class="schedule-item">
+        <span class="schedule-time">14:00 - 18:00</span>
+        <span class="schedule-activity">Entrenamiento Personal</span>
+      </div>
+      <div class="schedule-item">
+        <span class="schedule-time">18:00 - 22:00</span>
+        <span class="schedule-activity">Horario General Gimnasio</span>
+      </div>
+    </div>
+  </div>
+</div> 
