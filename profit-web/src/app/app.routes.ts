@@ -13,5 +13,9 @@ export const routes: Routes = [
   {
     path: 'ventas/inscripciones',
     loadComponent: () => import('./components/ventas/inscripciones/inscripciones.component').then(m => m.InscripcionesComponent)
+  },
+  {
+    path: 'admin/instructors',
+    loadComponent: () => import('./components/admin/instructors/instructors.component').then(m => m.InstructorsComponent)
   }
 ];

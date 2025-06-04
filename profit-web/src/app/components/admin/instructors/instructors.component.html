@@ -1,0 +1,277 @@
+<div class="instructors-container">
+  <div class="instructors-header">
+    <h1 class="page-title">INSTRUCTORES</h1>
+    <div class="gym-info">
+      <div class="gym-logo">
+        <i class="logo-icon">👨‍🏫</i>
+        <span>GYM</span>
+      </div>
+      <div class="gym-details">
+        <h2>ADMINISTRACIÓN DE INSTRUCTORES</h2>
+        <div class="gym-address">
+          <p>Gestión de personal de entrenamiento</p>
+          <p>Control de especialidades y horarios</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="instructors-content">
+    <!-- Left Column - Instructor Form -->
+    <div class="left-section">
+      <!-- Instructor Photo Section -->
+      <div class="section instructor-photo-section">
+        <div class="section-header">
+          <h3>FOTO DEL INSTRUCTOR</h3>
+        </div>
+        <div class="section-content">
+          <div class="photo-container">
+            <div class="instructor-photo">
+              <i class="photo-icon">👨‍🏫</i>
+            </div>
+            <div class="instructor-id">{{ instructorForm.id || 'NUEVO' }}</div>
+            <p class="photo-hint">Doble clic sobre el área de la foto para asignarla</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor Information Form -->
+      <div class="section instructor-form">
+        <div class="section-header">
+          <h3>{{ isEditing ? 'EDITAR INSTRUCTOR' : 'NUEVO INSTRUCTOR' }}</h3>
+        </div>
+        <div class="section-content">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre Completo *</label>
+              <input 
+                type="text" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.name"
+                placeholder="Nombre completo del instructor">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input 
+                type="text" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.phone"
+                placeholder="Número de teléfono">
+            </div>
+            
+            <div class="form-group">
+              <label>Correo Electrónico</label>
+              <input 
+                type="email" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.email"
+                placeholder="correo@ejemplo.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Especialidad *</label>
+              <select 
+                class="form-input" 
+                [(ngModel)]="instructorForm.specialty">
+                <option value="">Seleccionar especialidad</option>
+                <option 
+                  *ngFor="let specialty of specialties" 
+                  [value]="specialty">
+                  {{ specialty }}
+                </option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>Experiencia</label>
+              <input 
+                type="text" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.experience"
+                placeholder="Ej: 5 años">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Certificaciones</label>
+              <input 
+                type="text" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.certifications"
+                placeholder="Ej: NASM, ACE, ACSM">
+            </div>
+            
+            <div class="form-group">
+              <label>Salario Mensual</label>
+              <input 
+                type="number" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.salary"
+                placeholder="0.00">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha de Contratación</label>
+              <input 
+                type="date" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.hireDate">
+            </div>
+            
+            <div class="form-group">
+              <label>Horario</label>
+              <input 
+                type="text" 
+                class="form-input" 
+                [(ngModel)]="instructorForm.schedule"
+                placeholder="Ej: L-V 6:00-14:00">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Comentarios</label>
+              <textarea 
+                class="form-input" 
+                [(ngModel)]="instructorForm.comments"
+                placeholder="Notas adicionales sobre el instructor"
+                rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="checkbox-group">
+              <input 
+                type="checkbox" 
+                id="activeStatus" 
+                [(ngModel)]="instructorForm.active">
+              <label for="activeStatus">Instructor Activo</label>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="form-actions">
+            <button 
+              class="btn btn-primary" 
+              (click)="addInstructor()"
+              [disabled]="!instructorForm.name || !instructorForm.specialty">
+              {{ isEditing ? '✏️ Actualizar' : '✅ Agregar' }} Instructor
+            </button>
+            <button 
+              class="btn btn-secondary" 
+              (click)="clearForm()">
+              🔄 Limpiar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column - Instructors List -->
+    <div class="right-section">
+      <!-- Instructors Table Section -->
+      <div class="section instructors-section">
+        <div class="section-header">
+          <h3>LISTA DE INSTRUCTORES</h3>
+        </div>
+        <div class="section-content">
+          <div class="table-controls">
+            <div class="search-controls">
+              <input 
+                type="text" 
+                class="search-input" 
+                placeholder="🔍 Buscar instructor...">
+            </div>
+            <div class="action-controls">
+              <button class="btn btn-export" (click)="exportInstructors()">
+                📊 Exportar
+              </button>
+            </div>
+          </div>
+
+          <div class="instructors-table">
+            <div class="table-header">
+              <span>Nombre</span>
+              <span>Especialidad</span>
+              <span>Teléfono</span>
+              <span>Experiencia</span>
+              <span>Salario</span>
+              <span>Estado</span>
+              <span>Acciones</span>
+            </div>
+            
+            <div 
+              *ngFor="let instructor of instructors" 
+              class="table-row"
+              [class.selected]="instructor.selected"
+              [class.inactive]="!instructor.active"
+              (click)="selectInstructor(instructor)">
+              <span class="instructor-name">{{ instructor.name }}</span>
+              <span class="instructor-specialty">{{ instructor.specialty }}</span>
+              <span class="instructor-phone">{{ instructor.phone }}</span>
+              <span class="instructor-experience">{{ instructor.experience }}</span>
+              <span class="instructor-salary">${{ instructor.salary | number }}</span>
+              <span class="instructor-status">
+                <span 
+                  class="status-badge" 
+                  [class.active]="instructor.active"
+                  [class.inactive]="!instructor.active">
+                  {{ instructor.active ? 'ACTIVO' : 'INACTIVO' }}
+                </span>
+              </span>
+              <span class="instructor-actions">
+                <button 
+                  class="btn-edit" 
+                  (click)="editInstructor(instructor); $event.stopPropagation()"
+                  title="Editar instructor">
+                  ✏️
+                </button>
+                <button 
+                  class="btn-toggle" 
+                  (click)="toggleInstructorStatus(instructor); $event.stopPropagation()"
+                  [title]="instructor.active ? 'Desactivar' : 'Activar'">
+                  {{ instructor.active ? '🔴' : '🟢' }}
+                </button>
+                <button 
+                  class="btn-remove" 
+                  (click)="removeInstructor(instructor.id); $event.stopPropagation()"
+                  title="Eliminar instructor">
+                  ❌
+                </button>
+              </span>
+            </div>
+
+            <div *ngIf="instructors.length === 0" class="empty-state">
+              <p>No hay instructores registrados</p>
+              <small>Usa el formulario de la izquierda para agregar instructores</small>
+            </div>
+          </div>
+
+          <!-- Instructor Statistics -->
+          <div class="instructor-stats">
+            <div class="stat-card">
+              <div class="stat-number">{{ totalInstructors }}</div>
+              <div class="stat-label">Total Instructores</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">{{ activeInstructors }}</div>
+              <div class="stat-label">Activos</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">{{ inactiveInstructors }}</div>
+              <div class="stat-label">Inactivos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
