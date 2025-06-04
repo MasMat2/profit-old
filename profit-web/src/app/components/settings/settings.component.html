@@ -1,0 +1,334 @@
+<div class="settings-container">
+  <div class="settings-header">
+    <h1 class="settings-title">BDKGYM - Configuración del Sistema</h1>
+    <div class="gym-info">
+      <div class="gym-logo">
+        <i class="logo-icon">🏋️</i>
+        <span>JPEG</span>
+      </div>
+      <div class="gym-details">
+        <h2>GYM DE PRUEBA</h2>
+        <div class="gym-address">
+          <p>DIRECCION</p>
+          <p>COLONIA</p>
+          <p>CIUDAD, ESTADO</p>
+          <p>MI TELEFONO</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-tabs">
+    <div class="tab-navigation">
+      <button 
+        *ngFor="let tab of tabs" 
+        class="tab-btn" 
+        [class.active]="activeTab === tab.id"
+        (click)="setActiveTab(tab.id)">
+        <span class="tab-icon">{{ tab.icon }}</span>
+        <span class="tab-label">{{ tab.label }}</span>
+      </button>
+    </div>
+
+    <div class="tab-content">
+      <!-- Parameters Tab Content -->
+      <div *ngIf="activeTab === 'parametros'" class="parameters-tab-content">
+        <div class="parameters-container">
+          <div class="parameters-grid">
+            <!-- Left Column -->
+            <div class="left-column">
+              <!-- Business Information Section -->
+              <div class="section business-info-section">
+                <div class="section-header">
+                  <h3>INFORMACIÓN DEL NEGOCIO</h3>
+                </div>
+                <div class="section-content">
+                  <div class="image-upload">
+                    <div class="image-placeholder">
+                      <i class="image-icon">🏋️</i>
+                      <span>JPEG</span>
+                    </div>
+                    <p class="upload-hint">Doble clic sobre el área del logotipo para seleccionar la imagen</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Nombre del Negocio</label>
+                    <input type="text" class="form-input" value="GYM DE PRUEBA">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" class="form-input" value="DIRECCION">
+                  </div>
+
+                  <div class="form-group">
+                    <input type="text" class="form-input" value="COLONIA">
+                  </div>
+
+                  <div class="form-group">
+                    <input type="text" class="form-input" value="CIUDAD, ESTADO">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Teléfonos</label>
+                    <input type="text" class="form-input" value="MI TELEFONO">
+                  </div>
+
+                  <div class="form-group">
+                    <label>NÚMERO DE SUCURSAL</label>
+                    <input type="number" class="form-input small" value="1">
+                  </div>
+
+                  <div class="checkbox-group">
+                    <input type="checkbox" id="webAlert">
+                    <label for="webAlert">Alerta de mensajes WEB</label>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Sonido mensaje nuevo Web</label>
+                    <div class="sound-controls">
+                      <button class="sound-btn">🔊</button>
+                      <input type="text" class="form-input" placeholder="Comando de sonido">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Consecutive Numbers Section -->
+              <div class="section consecutive-section">
+                <div class="section-header">
+                  <h4>CONSECUTIVO DE SOCIO</h4>
+                </div>
+                <div class="section-content">
+                  <div class="radio-group">
+                    <input type="radio" id="ticketConsecutive" name="consecutive" checked>
+                    <label for="ticketConsecutive">Consecutivo de folios de tickets por cajero</label>
+                  </div>
+                  
+                  <div class="radio-group">
+                    <input type="radio" id="generalConsecutive" name="consecutive">
+                    <label for="generalConsecutive">Consecutivo de folios general</label>
+                  </div>
+
+                  <div class="checkbox-group">
+                    <input type="checkbox" id="autoIncrement" checked>
+                    <label for="autoIncrement">Autoincrementable</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Member Registration Section -->
+              <div class="section registration-section">
+                <div class="section-content">
+                  <div class="form-group">
+                    <label>Segundos visualizando la información del socio en el registro de asistencia:</label>
+                    <input type="number" class="form-input small" value="3">
+                  </div>
+
+                  <div class="registration-options">
+                    <div class="radio-group">
+                      <input type="radio" id="cardOnly" name="registration">
+                      <label for="cardOnly">Registro de Asistencia con Tarjeta CB</label>
+                    </div>
+                    
+                    <div class="radio-group">
+                      <input type="radio" id="cardAndId" name="registration" checked>
+                      <label for="cardAndId">Registro de Asistencia con Huella y tarjeta</label>
+                    </div>
+                    
+                    <div class="radio-group">
+                      <input type="radio" id="idOnly" name="registration">
+                      <label for="idOnly">Registro de Asistencia solo con Huella</label>
+                    </div>
+                  </div>
+
+                  <div class="checkbox-group">
+                    <input type="checkbox" id="autoFingerprint">
+                    <label for="autoFingerprint">Consulta huellas automáticamente</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+              <!-- General Parameters Section -->
+              <div class="section general-params-section">
+                <div class="section-header">
+                  <h3>PARÁMETROS GENERALES</h3>
+                </div>
+                <div class="section-content">
+                  <div class="checkbox-row">
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="printTicket">
+                      <label for="printTicket">Imprimir Ticket</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="askToPrint">
+                      <label for="askToPrint">Preguntar si se desea imprimir el ticket</label>
+                    </div>
+                  </div>
+
+                  <div class="checkbox-row">
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="printCopies">
+                      <label for="printCopies">Imprimir copias</label>
+                    </div>
+                    
+                    <div class="copies-input">
+                      <input type="number" class="form-input small" value="1" min="1">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Leyenda del Ticket</label>
+                    <input type="text" class="form-input" value="NUESTRO COMPROMISO ES SERVIR LE">
+                  </div>
+
+                  <div class="checkbox-row">
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="hasDrawer">
+                      <label for="hasDrawer">Cuenta usted con cajón de dinero?</label>
+                    </div>
+                    
+                    <div class="drawer-options">
+                      <div class="checkbox-group">
+                        <input type="checkbox" id="directMini">
+                        <label for="directMini">Directo en la mini printer</label>
+                      </div>
+                      
+                      <div class="checkbox-group">
+                        <input type="checkbox" id="directCOM1">
+                        <label for="directCOM1">Directo en el puerto COM1</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Comando de apertura</label>
+                    <div class="command-input">
+                      <input type="text" class="form-input" value="???Chr(27) + &quot;p&quot; + Chr(0) + Chr(25) + Chr(255)">
+                      <button class="btn-secondary">Abrir</button>
+                    </div>
+                  </div>
+
+                  <div class="package-settings">
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="playSound" checked>
+                      <label for="playSound">Reproducir sonido en un mal acceso</label>
+                    </div>
+
+                    <div class="package-visits">
+                      <div class="checkbox-group">
+                        <input type="checkbox" id="packageVisits">
+                        <label for="packageVisits">Los Paquetes de visitas con Vigencia</label>
+                      </div>
+                      
+                      <div class="visit-days">
+                        <span>Días Vigencia</span>
+                        <input type="number" class="form-input small" value="16">
+                      </div>
+                    </div>
+
+                    <div class="tolerance-settings">
+                      <span>Dar tolerancia en horario asignado</span>
+                      <input type="number" class="form-input small" value="15">
+                    </div>
+
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="packageAccumulate">
+                      <label for="packageAccumulate">Los paquetes de visitas se acumulan</label>
+                    </div>
+
+                    <div class="notification-settings">
+                      <div class="checkbox-group">
+                        <input type="checkbox" id="notifyFaults">
+                        <label for="notifyFaults">Notificar socios con más de X faltas</label>
+                      </div>
+                      
+                      <input type="number" class="form-input small" value="0">
+                    </div>
+
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="roundCents" checked>
+                      <label for="roundCents">Redondear Centavos</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Control Section -->
+              <div class="section payment-control-section">
+                <div class="section-header">
+                  <h3>CONTROL DE FECHA DE PAGO EN SUSCRIPCIONES</h3>
+                  <p class="section-subtitle">Al pagar un cliente una SUSCRIPCIÓN, como calcular la siguiente fecha de pago...?</p>
+                </div>
+                <div class="section-content">
+                  <div class="payment-options">
+                    <div class="radio-group">
+                      <input type="radio" id="addMonth" name="paymentMethod">
+                      <label for="addMonth">Sumar 30 días a la fecha actual (vencimiento)</label>
+                    </div>
+                    
+                    <div class="radio-group">
+                      <input type="radio" id="payAdvance" name="paymentMethod" checked>
+                      <label for="payAdvance">Pagar por adelantado del día siguiente mes</label>
+                    </div>
+                    
+                    <div class="radio-group">
+                      <input type="radio" id="payOnDay" name="paymentMethod">
+                      <label for="payOnDay">Cobrar a partir del día que realiza su pago</label>
+                    </div>
+                  </div>
+
+                  <div class="discount-settings">
+                    <span>Días después de la fecha de pago...</span>
+                    <input type="number" class="form-input small" value="3">
+                  </div>
+
+                  <div class="payment-generation">
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="generateMonthly">
+                      <label for="generateMonthly">Genera mensualidades manualmente</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                      <input type="checkbox" id="generateExisting">
+                      <label for="generateExisting">Genera existencias en el corte de caja</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pay Methods Section -->
+              <div class="section pay-methods-section">
+                <div class="section-header">
+                  <h3>FORMAS DE PAGO</h3>
+                </div>
+                <div class="section-content">
+                  <div class="payment-discount">
+                    <h4>DESCUENTO DE PAGO OPORTUNO</h4>
+                    <h4>DESCUENTO VÁLIDO</h4>
+                  </div>
+                  
+                  <div class="payment-icons">
+                    <div class="payment-icon cash">💵</div>
+                    <div class="payment-icon card">💳</div>
+                    <div class="arrow">➤</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Placeholder for other tabs -->
+      <div *ngIf="activeTab !== 'parametros'" class="tab-placeholder">
+        <h3>{{ getActiveTabLabel() }}</h3>
+        <p>Esta funcionalidad estará disponible próximamente.</p>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -5,5 +5,9 @@ export const routes: Routes = [
   { 
     path: 'dashboard', 
     loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+  },
+  { 
+    path: 'settings', 
+    loadComponent: () => import('./components/settings/settings.component').then(m => m.SettingsComponent)
   }
 ];
