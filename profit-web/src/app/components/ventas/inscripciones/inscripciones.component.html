@@ -1,0 +1,315 @@
+<div class="inscripciones-container">
+  <div class="inscripciones-header">
+    <h1 class="page-title">INSCRIPCIONES</h1>
+    <div class="gym-info">
+      <div class="gym-logo">
+        <i class="logo-icon">🏋️</i>
+        <span>GYM</span>
+      </div>
+      <div class="gym-details">
+        <h2>CENTRO INTEGRAL DE SALUD</h2>
+        <div class="gym-address">
+          <p>Registro de nuevos socios</p>
+          <p>Gestión de inscripciones</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="inscripciones-content">
+    <!-- Left Column -->
+    <div class="left-section">
+      <!-- Member Photo Section -->
+      <div class="section member-photo-section">
+        <div class="section-header">
+          <h3>FOTO DEL SOCIO</h3>
+        </div>
+        <div class="section-content">
+          <div class="photo-container">
+            <div class="member-photo" (click)="takeMemberPhoto()">
+              <i class="photo-icon">👤</i>
+            </div>
+            <div class="member-id">{{ member.id }}</div>
+            <p class="photo-hint">Doble clic sobre el área de la foto para asignarla</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member Information Section -->
+      <div class="section member-form">
+        <div class="section-header">
+            <h3>INFORMACIÓN DEL SOCIO</h3>
+        </div>
+        <div class="section-content">
+            <div class="form-row">
+            <div class="form-group">
+                <label>Nombre *</label>
+                <input 
+                type="text" 
+                class="form-input" 
+                [(ngModel)]="member.name"
+                placeholder="Nombre completo">
+            </div>
+            </div>
+
+            <div class="form-row">
+            <div class="form-group">
+                <label>Teléfonos</label>
+                <input 
+                type="text" 
+                class="form-input" 
+                [(ngModel)]="member.phone"
+                placeholder="Número de teléfono">
+            </div>
+            
+            <div class="form-group">
+                <label>Correo</label>
+                <input 
+                type="email" 
+                class="form-input" 
+                [(ngModel)]="member.email"
+                placeholder="correo@ejemplo.com">
+            </div>
+            </div>
+
+            <div class="form-row">
+            <div class="form-group">
+                <label>Sexo</label>
+                <div class="gender-options">
+                <input 
+                    type="radio" 
+                    id="masculino" 
+                    value="masculino" 
+                    [(ngModel)]="member.gender">
+                <label for="masculino">Masculino</label>
+                
+                <input 
+                    type="radio" 
+                    id="femenino" 
+                    value="femenino" 
+                    [(ngModel)]="member.gender">
+                <label for="femenino">Femenino</label>
+                </div>
+            </div>
+            </div>
+
+            <div class="form-row">
+            <div class="form-group">
+                <label>Dirección</label>
+                <textarea 
+                class="form-input" 
+                [(ngModel)]="member.address"
+                placeholder="Dirección completa"
+                rows="2"></textarea>
+            </div>
+            </div>
+
+            <div class="form-row">
+            <div class="form-group">
+                <label>Fec. de Nac.</label>
+                <input 
+                type="date" 
+                class="form-input" 
+                [(ngModel)]="member.birthDate">
+            </div>
+            
+            <div class="form-group">
+                <label>Día de pago</label>
+                <input 
+                type="date" 
+                class="form-input" 
+                [(ngModel)]="member.paymentDate">
+            </div>
+            </div>
+
+            <div class="form-row">
+            <div class="form-group">
+                <label>Comentarios</label>
+                <textarea 
+                class="form-input" 
+                [(ngModel)]="member.comments"
+                placeholder="Comentarios adicionales"
+                rows="3"></textarea>
+            </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+            <button class="btn btn-primary" (click)="saveMember()">
+                ✅ Guardar Inscripción
+            </button>
+            <button class="btn btn-secondary" type="button">
+                🔄 Limpiar Todo
+            </button>
+            </div>
+        </div>
+      </div>
+  </div>
+
+
+    <!-- Right Column -->
+    <div class="right-section">
+
+              <!-- Class Form Section -->
+      <div class="section payment-section">
+        <div class="section-header">
+          <h3>FORMAS DE PAGO, CLASES Y HORARIOS</h3>
+        </div>
+        <div class="section-content">
+          <!-- Class Information -->
+          <div class="form-group">
+            <label>Clase</label>
+            <input 
+              type="text" 
+              class="form-input" 
+              [(ngModel)]="classForm.className"
+              placeholder="Nombre de la clase">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hora Inicio</label>
+              <input 
+                type="time" 
+                class="form-input" 
+                [(ngModel)]="classForm.startTime">
+            </div>
+            <div class="form-group">
+              <label>Hora Fin</label>
+              <input 
+                type="time" 
+                class="form-input" 
+                [(ngModel)]="classForm.endTime">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Días</label>
+            <input 
+              type="text" 
+              class="form-input" 
+              [(ngModel)]="classForm.days"
+              placeholder="L,M,Mi,J,V,S,D">
+          </div>
+
+          <div class="form-group">
+            <label>Instructor</label>
+            <input 
+              type="text" 
+              class="form-input" 
+              placeholder="Nombre del instructor">
+          </div>
+
+          <!-- Payment Types -->
+          <div class="form-group">
+            <label>Tipo de Pago</label>
+            <select 
+              class="form-input" 
+              [(ngModel)]="classForm.paymentType"
+              (ngModelChange)="updateFormPrice()">
+              <option 
+                *ngFor="let paymentType of paymentTypes" 
+                [value]="paymentType.id">
+                {{ paymentType.label }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Pricing -->
+          <div class="form-group">
+            <label>Importe Base</label>
+            <input 
+              type="number" 
+              class="form-input" 
+              [(ngModel)]="classForm.basePrice"
+              (ngModelChange)="updateFormPrice()"
+              placeholder="0.00">
+          </div>
+
+          <div class="form-group">
+            <label>Descuento P.O.</label>
+            <input 
+              type="number" 
+              class="form-input discount-input" 
+              [(ngModel)]="classForm.discount"
+              placeholder="0.00">
+          </div>
+
+          <div class="checkbox-group enrollment-fee">
+            <input 
+              type="checkbox" 
+              id="chargeEnrollment" 
+              [(ngModel)]="classForm.chargeEnrollment">
+            <label for="chargeEnrollment">Cobrar Inscripción</label>
+            <input 
+              type="number" 
+              class="form-input fee-input small" 
+              [(ngModel)]="classForm.enrollmentFee"
+              [disabled]="!classForm.chargeEnrollment"
+              placeholder="0.00">
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button 
+              class="btn btn-primary" 
+              (click)="addClassSchedule()"
+              [disabled]="!classForm.className || !classForm.basePrice">
+              ➕ Agregar Clase
+            </button>
+            <button class="btn btn-secondary" (click)="clearForm()">
+              🔄 Limpiar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class Assignment Display Section -->
+      <div class="section class-section">
+        <div class="section-header">
+          <h4>ASIGNACIÓN DE CLASES</h4>
+        </div>
+        <div class="section-content">
+          <div class="classes-table">
+            <div class="table-header">
+              <span>Clase</span>
+              <span>Hora</span>
+              <span>Días</span>
+              <span>Instructor</span>
+              <span>Socios</span>
+              <span>Importe</span>
+              <span>Acciones</span>
+            </div>
+            
+            <div 
+              *ngFor="let classItem of configuredClasses" 
+              class="table-row"
+              [class.selected]="classItem.selected"
+              (click)="selectClass(classItem)">
+              <span class="class-name">{{ classItem.className }}</span>
+              <span class="class-time">{{ classItem.startTime }} - {{ classItem.endTime }}</span>
+              <span class="class-days">{{ classItem.days }}</span>
+              <span class="class-instructor">{{ classItem.instructor || 'Sin asignar' }}</span>
+              <span class="class-members">{{ classItem.members }}</span>
+              <span class="class-price">${{ classItem.price }}</span>
+              <span class="class-actions">
+                <button 
+                  class="btn-remove" 
+                  (click)="removeClass(classItem.id); $event.stopPropagation()"
+                  title="Eliminar clase">
+                  ❌
+                </button>
+              </span>
+            </div>
+
+            <div *ngIf="configuredClasses.length === 0" class="empty-state">
+              <p>No hay clases configuradas</p>
+              <small>Usa el formulario de la izquierda para agregar clases</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+</div> 

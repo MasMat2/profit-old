@@ -16,7 +16,8 @@ export class AppComponent implements OnInit, OnDestroy {
   
   // Accordion state management
   accordionStates: { [key: string]: boolean } = {
-    admin: false
+    admin: false,
+    ventas: false
   };
 
   ngOnInit() {

@@ -90,42 +90,73 @@
           </ul>
         </li>
 
-        <li class="nav-item">
-          <a routerLink="/members" routerLinkActive="active" class="nav-link">
-            <i class="nav-icon">👥</i>
-            <span>Miembros</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a routerLink="/memberships" routerLinkActive="active" class="nav-link">
-            <i class="nav-icon">💳</i>
-            <span>Membresías</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a routerLink="/sales" routerLinkActive="active" class="nav-link">
+        
+        <!-- Accordion Menu for Ventas -->
+        <li class="nav-item accordion-item">
+          <button class="nav-link accordion-toggle" (click)="toggleAccordion('ventas')" [class.active]="isAccordionOpen('ventas')">
             <i class="nav-icon">💰</i>
             <span>Ventas</span>
-          </a>
+            <i class="accordion-arrow" [class.rotated]="isAccordionOpen('ventas')">▼</i>
+          </button>
+          <ul class="accordion-submenu" [class.open]="isAccordionOpen('ventas')">
+            <li class="submenu-item">
+              <a routerLink="/ventas/inscripciones" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">👤</i>
+                <span>Inscripciones</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/cobrar-mensualidades" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">💵</i>
+                <span>Cobrar Mensualidades</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/punto-venta" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">🏪</i>
+                <span>Punto de Venta</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/datos-socio" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">📋</i>
+                <span>Datos del Socio</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/ventas-credito" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">🧾</i>
+                <span>Ventas a Crédito</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/suscripciones-vencidas" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">⚠️</i>
+                <span>Suscripciones Vencidas</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/registro-ingresos" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">🖨️</i>
+                <span>Registro de Ingresos</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/registro-egresos" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">📝</i>
+                <span>Registro de Egresos</span>
+              </a>
+            </li>
+            <li class="submenu-item">
+              <a routerLink="/ventas/saldos-efectivo" routerLinkActive="active" class="submenu-link">
+                <i class="submenu-icon">💰</i>
+                <span>Saldos de Efectivo</span>
+              </a>
+            </li>
+          </ul>
         </li>
-        <li class="nav-item">
-          <a routerLink="/rehabilitation" routerLinkActive="active" class="nav-link">
-            <i class="nav-icon">⚕️</i>
-            <span>Rehabilitación</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a routerLink="/nutrition" routerLinkActive="active" class="nav-link">
-            <i class="nav-icon">🥗</i>
-            <span>Nutrición</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a routerLink="/reports" routerLinkActive="active" class="nav-link">
-            <i class="nav-icon">📈</i>
-            <span>Reportes</span>
-          </a>
-        </li>
+        
+
         <li class="nav-item">
           <a routerLink="/settings" routerLinkActive="active" class="nav-link">
             <i class="nav-icon">⚙️</i>
