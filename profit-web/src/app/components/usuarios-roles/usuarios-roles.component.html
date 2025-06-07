@@ -1,0 +1,143 @@
+<div class="page-container">
+  <h1 class="page-title">Usuarios y Roles</h1>
+
+  <div class="tabs-nav">
+    <button (click)="selectTab('users')" [class.active]="activeTab === 'users'">Usuarios</button>
+    <button (click)="selectTab('roles')" [class.active]="activeTab === 'roles'">Roles</button>
+    <button (click)="selectTab('permissions')" [class.active]="activeTab === 'permissions'">Permisos</button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- Usuarios -->
+    <div *ngIf="activeTab === 'users'" class="catalog-card">
+      <div class="card-header">
+        <h2>Lista de Usuarios</h2>
+        <button (click)="openUserModal()" class="add-btn"><i class="fa-solid fa-plus"></i> Crear Usuario</button>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Último acceso</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.role }}</td>
+              <td>
+                <span class="status-badge" [class.status-active]="user.status === 'Activo'" [class.status-inactive]="user.status === 'Inactivo'">
+                  {{ user.status }}
+                </span>
+              </td>
+              <td>{{ user.lastAccess }}</td>
+              <td>
+                <button class="action-btn" title="Resetear contraseña"><i class="fa-solid fa-key"></i></button>
+                <button class="action-btn edit-btn" title="Editar"><i class="fa-solid fa-pencil"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Roles -->
+    <div *ngIf="activeTab === 'roles'" class="catalog-card">
+      <div class="card-header">
+        <h2>Roles de Usuario</h2>
+        <button class="add-btn"><i class="fa-solid fa-plus"></i> Crear Rol</button>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre del rol</th>
+              <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let role of roles">
+              <td>{{ role.name }}</td>
+              <td>{{ role.description }}</td>
+              <td>
+                <button class="action-btn edit-btn" title="Editar"><i class="fa-solid fa-pencil"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Permisos -->
+    <div *ngIf="activeTab === 'permissions'" class="catalog-card">
+      <div class="card-header">
+        <h2>Gestión de Permisos por Rol</h2>
+      </div>
+      <div class="permissions-grid">
+        <div *ngFor="let role of roles" class="role-column">
+          <h3>{{ role.name }}</h3>
+          <div *ngFor="let module of getObjectKeys(permissions)" class="permission-module">
+            <h4>{{ module }}</h4>
+            <div class="checkbox-group">
+              <label *ngFor="let perm of permissions[module]">
+                <input type="checkbox" checked>
+                <span>{{ perm }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal para Crear Usuario -->
+<div class="modal-overlay" *ngIf="showUserModal" (click)="closeUserModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Crear Nuevo Usuario</h2>
+      <button class="close-modal-btn" (click)="closeUserModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <form class="modal-form">
+        <div class="form-group">
+          <label for="user-name">Nombre</label>
+          <input id="user-name" type="text">
+        </div>
+        <div class="form-group">
+          <label for="user-email">Correo</label>
+          <input id="user-email" type="email">
+        </div>
+        <div class="form-group">
+          <label for="user-password">Contraseña</label>
+          <input id="user-password" type="password">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="user-role">Rol</label>
+            <select id="user-role">
+              <option *ngFor="let role of roles">{{ role.name }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="user-status">Estado</label>
+            <select id="user-status">
+              <option>Activo</option>
+              <option>Inactivo</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Guardar Usuario</button>
+      </form>
+    </div>
+  </div>
+</div> 

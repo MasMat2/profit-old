@@ -1,0 +1,89 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title">Clientes</h1>
+    <button class="add-btn" (click)="viewClientDetails(0)"><i class="fa-solid fa-plus"></i> Crear Cliente</button>
+  </div>
+
+  <div class="card filters-card">
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Buscar por nombre, correo o teléfono..." (input)="onSearch($event)">
+    </div>
+    <div class="filters-container">
+      <select class="filter-select">
+        <option>Estado de membresía</option>
+        <option>Activa</option>
+        <option>Sin membresía</option>
+        <option>Expirada</option>
+      </select>
+       <select class="filter-select">
+        <option>Asistencia reciente</option>
+        <option>Última semana</option>
+        <option>Último mes</option>
+      </select>
+       <select class="filter-select">
+        <option>Estado</option>
+        <option>Activo</option>
+        <option>Inactivo</option>
+      </select>
+       <select class="filter-select">
+        <option>Sucursal</option>
+        <option>Centro</option>
+        <option>Norte</option>
+        <option>Sur</option>
+      </select>
+      <button class="secondary-btn export-btn"><i class="fa-solid fa-file-export"></i> Exportar</button>
+    </div>
+  </div>
+
+  <div class="card table-wrapper-card">
+    <div class="bulk-actions-bar" *ngIf="getSelectedCount() > 0">
+      <span class="selection-count">{{ getSelectedCount() }} seleccionados</span>
+      <div class="actions">
+        <button class="bulk-action-btn"><i class="fa-solid fa-toggle-on"></i> Activar/Inactivar</button>
+        <button class="bulk-action-btn"><i class="fa-regular fa-paper-plane"></i> Enviar correo</button>
+        <button class="bulk-action-btn"><i class="fa-solid fa-download"></i> Descargar info</button>
+      </div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th><input type="checkbox" [checked]="selectAll" (change)="toggleSelectAll()"></th>
+            <th>Nombre completo</th>
+            <th>Teléfono</th>
+            <th>Correo electrónico</th>
+            <th>Membresía activa</th>
+            <th>Fecha de alta</th>
+            <th>Última asistencia</th>
+            <th>Sucursal</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cliente of filteredClientes" (click)="viewClientDetails(cliente.id)" class="clickable-row">
+            <td (click)="$event.stopPropagation()">
+              <input type="checkbox" [(ngModel)]="cliente.selected" (ngModelChange)="checkIfAllSelected()">
+            </td>
+            <td>{{ cliente.nombre }}</td>
+            <td>{{ cliente.telefono }}</td>
+            <td>{{ cliente.email }}</td>
+            <td>{{ cliente.membresia }}</td>
+            <td>{{ cliente.alta }}</td>
+            <td>{{ cliente.ultimaAsistencia }}</td>
+            <td>{{ cliente.sucursal }}</td>
+            <td>
+              <span class="status-badge" [class.status-active]="cliente.estado === 'Activo'" [class.status-inactive]="cliente.estado === 'Inactivo'">
+                {{ cliente.estado }}
+              </span>
+            </td>
+            <td (click)="$event.stopPropagation()">
+              <button class="action-btn" title="Ver detalle" (click)="viewClientDetails(cliente.id)"><i class="fa-regular fa-eye"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div> 

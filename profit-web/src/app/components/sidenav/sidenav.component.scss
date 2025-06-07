@@ -1,0 +1,103 @@
+.sidenav {
+  width: 240px;
+  height: 100vh;
+  background-color: var(--color-bg-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  .logo-icon {
+    font-size: 1.75rem;
+    color: var(--color-primary);
+  }
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-left: 0.75rem;
+    color: var(--color-text);
+  }
+}
+
+.menu-nav {
+  flex-grow: 1;
+  padding: 0 1rem;
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li a {
+      display: flex;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--color-text-muted);
+      font-weight: 400;
+      transition: background-color 0.2s, color 0.2s;
+
+      i {
+        width: 20px;
+        margin-right: 1rem;
+        font-size: 1.1rem;
+      }
+
+      span {
+        flex-grow: 1;
+      }
+
+      .submenu-arrow {
+        font-size: 0.8rem;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover {
+        color: var(--color-text);
+      }
+
+      &.active-link, &.parent-active {
+        background-color: var(--color-primary);
+        color: var(--color-primary-contrast);
+      }
+    }
+  }
+}
+
+li.expanded > a .submenu-arrow {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  list-style: none;
+  padding-left: 1.5rem;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+
+  li a {
+    padding-left: 2.75rem; /* Indent submenu items */
+    color: var(--color-text-muted); // Keep them muted by default
+
+    &:hover {
+      color: var(--color-text);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    &.active-link {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+li.expanded .submenu {
+  max-height: 20rem; /* Adjust as needed */
+  margin-top: 0.5rem;
+} 

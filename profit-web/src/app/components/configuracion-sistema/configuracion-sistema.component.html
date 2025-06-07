@@ -1,0 +1,152 @@
+<div class="page-container">
+  <h1 class="page-title">Configuración del Sistema</h1>
+
+  <div class="tabs-nav">
+    <button (click)="selectTab('horarios')" [class.active]="activeTab === 'horarios'"><i class="fa-regular fa-clock"></i> Horarios</button>
+    <button (click)="selectTab('impuestos')" [class.active]="activeTab === 'impuestos'"><i class="fa-solid fa-percent"></i> Impuestos y Moneda</button>
+    <button (click)="selectTab('vencimientos')" [class.active]="activeTab === 'vencimientos'"><i class="fa-regular fa-bell"></i> Vencimientos</button>
+    <button (click)="selectTab('negocio')" [class.active]="activeTab === 'negocio'"><i class="fa-solid fa-briefcase"></i> Datos del Negocio</button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- Horarios -->
+    <div *ngIf="activeTab === 'horarios'" class="config-card">
+      <form [formGroup]="horariosForm">
+        <h2>Horarios del Gimnasio</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="apertura">Hora de Apertura</label>
+            <input id="apertura" type="time" formControlName="apertura">
+          </div>
+          <div class="form-group">
+            <label for="cierre">Hora de Cierre</label>
+            <input id="cierre" type="time" formControlName="cierre">
+          </div>
+        </div>
+        <div class="form-group" formGroupName="dias">
+          <label>Días Hábiles</label>
+          <div class="checkbox-group week-days">
+            <label *ngFor="let day of weekDays">
+              <input type="checkbox" [formControlName]="day">
+              <span>{{ day }}</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="inline-checkbox">
+            <input type="checkbox" formControlName="horarioDiferenciado">
+            <span>Habilitar horarios diferenciados por día</span>
+          </label>
+        </div>
+        <button type="submit" class="submit-btn">Guardar Horarios</button>
+      </form>
+    </div>
+
+    <!-- Impuestos y Moneda -->
+    <div *ngIf="activeTab === 'impuestos'" class="config-card">
+      <form [formGroup]="impuestosForm">
+        <h2>Impuestos y Moneda</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="iva">IVA (%)</label>
+            <input id="iva" type="number" formControlName="iva">
+          </div>
+          <div class="form-group">
+            <label for="moneda">Moneda Local</label>
+            <input id="moneda" type="text" formControlName="moneda" placeholder="Ej. MXN">
+          </div>
+           <div class="form-group">
+            <label for="simbolo">Símbolo</label>
+            <input id="simbolo" type="text" formControlName="simbolo" placeholder="Ej. $">
+          </div>
+        </div>
+         <div class="form-group">
+          <label class="inline-checkbox">
+            <input type="checkbox" formControlName="redondeo">
+            <span>Redondear totales en ventas</span>
+          </label>
+        </div>
+        <button type="submit" class="submit-btn">Guardar Configuración</button>
+      </form>
+    </div>
+    
+    <!-- Vencimientos -->
+    <div *ngIf="activeTab === 'vencimientos'" class="config-card">
+       <form [formGroup]="vencimientosForm">
+        <h2>Configuración de Vencimientos</h2>
+        <div class="form-group">
+          <label for="dias-recordatorio">Enviar recordatorio (días antes del vencimiento)</label>
+          <input id="dias-recordatorio" type="number" formControlName="diasRecordatorio">
+        </div>
+        <div class="form-group">
+          <label for="texto-recordatorio">Texto del recordatorio</label>
+          <textarea id="texto-recordatorio" rows="4" formControlName="textoRecordatorio"></textarea>
+        </div>
+        <div class="form-group">
+           <label>Enviar por:</label>
+           <div class="checkbox-group">
+            <label class="inline-checkbox">
+              <input type="checkbox" formControlName="enviarPorCorreo">
+              <span>Correo Electrónico</span>
+            </label>
+             <label class="inline-checkbox">
+              <input type="checkbox" formControlName="enviarPorWhatsApp">
+              <span>WhatsApp</span>
+            </label>
+           </div>
+        </div>
+        <div class="form-row">
+          <button type="submit" class="submit-btn">Guardar Configuración</button>
+          <button type="button" (click)="testReminder()" class="secondary-btn">Probar Envío</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Datos del Negocio -->
+    <div *ngIf="activeTab === 'negocio'" class="config-card">
+       <form [formGroup]="negocioForm">
+        <h2>Logo y Datos del Negocio</h2>
+        <div class="form-row">
+            <div class="form-group">
+              <label for="nombre-gym">Nombre del Gimnasio</label>
+              <input id="nombre-gym" type="text" formControlName="nombre">
+            </div>
+             <div class="form-group">
+              <label for="rfc-gym">RFC</label>
+              <input id="rfc-gym" type="text" formControlName="rfc">
+            </div>
+        </div>
+        <div class="form-group">
+          <label for="direccion-gym">Dirección</label>
+          <input id="direccion-gym" type="text" formControlName="direccion">
+        </div>
+         <div class="form-row">
+            <div class="form-group">
+              <label for="tel-gym">Teléfono</label>
+              <input id="tel-gym" type="text" formControlName="telefono">
+            </div>
+             <div class="form-group">
+              <label for="email-gym">Correo</label>
+              <input id="email-gym" type="email" formControlName="correo">
+            </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="logo-gym">Cargar Logo</label>
+            <input id="logo-gym" type="file" (change)="onFileChange($event)" accept="image/*">
+          </div>
+          <div class="form-group logo-preview-container">
+            <label>Vista Previa</label>
+            <img [src]="logoPreviewUrl" *ngIf="logoPreviewUrl" alt="Vista previa del logo" class="logo-preview">
+            <div class="no-logo" *ngIf="!logoPreviewUrl">
+              <i class="fa-regular fa-image"></i>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Guardar Datos</button>
+       </form>
+    </div>
+
+  </div>
+</div> 

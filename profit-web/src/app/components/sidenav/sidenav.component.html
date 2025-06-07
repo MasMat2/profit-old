@@ -1,0 +1,28 @@
+<div class="sidenav">
+  <div class="logo-container">
+    <i class="fa-solid fa-layer-group logo-icon"></i>
+    <span class="logo-text">ProfitApp</span>
+  </div>
+
+  <nav class="menu-nav">
+    <ul>
+      <li *ngFor="let item of menuItems" [class.expanded]="item.expanded">
+        <a [routerLink]="item.submenu ? null : item.route"
+           (click)="item.submenu ? (item.expanded = !item.expanded) : null"
+           [routerLinkActive]="item.submenu ? '' : 'active-link'"
+           [class.parent-active]="item.expanded">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+          <i *ngIf="item.submenu" class="fa-solid fa-chevron-down submenu-arrow"></i>
+        </a>
+        <ul *ngIf="item.submenu && item.expanded" class="submenu">
+          <li *ngFor="let subitem of item.submenu">
+            <a [routerLink]="subitem.route" routerLinkActive="active-link">
+              <span>{{ subitem.label }}</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</div> 
