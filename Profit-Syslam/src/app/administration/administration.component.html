@@ -1,0 +1,205 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <button class="admin-button" [class.active]="activeSection === 'empresa'" (click)="selectSection('empresa')">Conf. Empresa</button>
+    <button class="admin-button" [class.active]="activeSection === 'roles'" (click)="selectSection('roles')">Usuarios/Roles</button>
+    <button class="admin-button" [class.active]="activeSection === 'permisos'" (click)="selectSection('permisos')">Permisos</button>
+    <button class="admin-button" [class.active]="activeSection === 'sucursales'" (click)="selectSection('sucursales')">Sucursales</button>
+    <button class="admin-button" [class.active]="activeSection === 'sistema'" (click)="selectSection('sistema')">Conf. Sistema</button>
+  </div>
+  
+  <div [ngSwitch]="activeSection">
+    <!-- Vista de Configuración de Empresa -->
+    <div *ngSwitchCase="'empresa'" class="config-view">
+      <div class="card">
+        <h3 class="card-header">Información del Negocio</h3>
+        <div class="business-info-grid">
+          <div class="logo-area">
+            <div class="logo-preview">
+                <img [src]="businessInfo.logoUrl" alt="Logo del Negocio">
+            </div>
+            <button class="change-logo-btn">Cambiar Logo</button>
+          </div>
+          <div class="info-fields-grid">
+            <div class="form-field full-width">
+              <label for="businessName">Nombre del Negocio</label>
+              <input id="businessName" type="text" [(ngModel)]="businessInfo.name">
+            </div>
+            <div class="form-field">
+              <label for="businessAddress">Dirección</label>
+              <input id="businessAddress" type="text" [(ngModel)]="businessInfo.address">
+            </div>
+            <div class="form-field">
+              <label for="businessNeighborhood">Colonia</label>
+              <input id="businessNeighborhood" type="text" [(ngModel)]="businessInfo.neighborhood">
+            </div>
+            <div class="form-field full-width">
+              <label for="businessPhone">Teléfono</label>
+              <input id="businessPhone" type="text" [(ngModel)]="businessInfo.phone">
+            </div>
+            <div class="form-field">
+                <label for="businessCityState">Ciudad, Estado</label>
+                <input id="businessCityState" type="text" [(ngModel)]="businessInfo.cityState">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista de Configuración del Sistema -->
+    <div *ngSwitchCase="'sistema'" class="system-config-view">
+        <h2 class="view-title">Configuración del sistema</h2>
+        <div class="config-grid">
+            <div class="card">
+                <!-- <h3>Horarios</h3> -->
+                <div *ngFor="let horario of systemConfig.horarios" class="form-row">
+                    <label>{{ horario.day }}</label>
+                    <div class="time-inputs">
+                        <input type="time" [value]="horario.open">
+                        <span>a</span>
+                        <input type="time" [value]="horario.close">
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <!-- <h3>Impuestos</h3> -->
+                <div class="form-row">
+                    <label>IVA (%)</label>
+                    <input type="number" [value]="systemConfig.iva">
+                </div>
+            </div>
+            <div class="card full-span email-config">
+                <!-- <h3>Correo</h3> -->
+                <div class="form-column">
+                    <label>Servidor SMTP</label>
+                    <input type="text" [value]="systemConfig.correo.server">
+                </div>
+                <div class="form-column">
+                    <label>Puerto</label>
+                    <input type="number" [value]="systemConfig.correo.port">
+                </div>
+                 <div class="form-column">
+                    <label>Usuario</label>
+                    <input type="text" [value]="systemConfig.correo.user">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de Sucursales -->
+    <div *ngSwitchCase="'sucursales'" class="branch-view card">
+      <div class="view-header">
+          <h2 class="view-title">Administrar Sucursales</h2>
+          <button class="add-button">Agregar Sucursal</button>
+      </div>
+      <div class="branch-list">
+          <div *ngFor="let branch of branchData" class="item-card">
+              <div class="item-info">
+                  <div class="item-name">{{ branch.name }}</div>
+                  <div class="item-description">{{ branch.address }}</div>
+              </div>
+              <div class="item-actions">
+                  <button class="action-btn">Editar</button>
+                  <button class="action-btn delete-btn">Eliminar</button>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Vista de Permisos -->
+    <div *ngSwitchCase="'permisos'" class="permission-table-view card">
+      <h2 class="permission-table-title">PERMISOS EN EL SISTEMA</h2>
+      <p class="permission-description">
+        Permisos que se asignan para indicarle al sistema el comportamiento de los usuarios dentro de cada módulo del software.
+      </p>
+      <div class="permission-table">
+        <div class="permission-table-header">
+          <div class="header-item option-col">Opción</div>
+          <div class="header-item">Acceso</div>
+          <div class="header-item">Agregar</div>
+          <div class="header-item">Modificar</div>
+          <div class="header-item">Imprimir</div>
+          <div class="header-item">Eliminar</div>
+        </div>
+        <div class="permission-table-body">
+          <div *ngFor="let option of permissionOptions" class="permission-table-row">
+            <div class="cell-item option-col">{{ option }}</div>
+            <div class="cell-item"><input type="checkbox"></div>
+            <div class="cell-item"><input type="checkbox"></div>
+            <div class="cell-item"><input type="checkbox"></div>
+            <div class="cell-item"><input type="checkbox"></div>
+            <div class="cell-item"><input type="checkbox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista de Usuarios/Roles -->
+    <div *ngSwitchCase="'roles'" class="user-control-view card">
+      <div class="user-control-header">
+        <h2 class="user-control-title">CONTROL DE ACCESOS Y PERMISOS DE USUARIOS</h2>
+        <div class="search-bar">
+          <i class="material-icons search-icon">search</i>
+          <input type="text" placeholder="Buscar...">
+          <div class="checkbox-container">
+            <input type="checkbox" id="incluir-bajas">
+            <label for="incluir-bajas">Incluir Bajas</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-grid-container">
+        <div class="user-grid-header">
+          <div>Usuario</div>
+          <div>Nombre</div>
+          <div>Puesto</div>
+          <div>E-Mail</div>
+          <div>Telefono</div>
+          <div>PC</div>
+          <div>Permisos</div>
+          <div>Acciones</div>
+        </div>
+        <div class="user-grid-body">
+          <div *ngFor="let user of userData" class="user-grid-row">
+            <div>{{ user.usuario }}</div>
+            <div>{{ user.nombre }}</div>
+            <div>{{ user.puesto }}</div>
+            <div>{{ user.email }}</div>
+            <div>{{ user.telefono }}</div>
+            <div>{{ user.pc }}</div>
+            <div>{{ user.permisos }}</div>
+            <div>
+              <button class="action-btn edit-btn" (click)="openModal(user)">
+                <i class="material-icons">edit</i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-control-footer">
+        <div class="user-count">Cantidad de usuarios [{{ userData.length }}]</div>
+        <div class="footer-actions">
+           <button class="footer-btn add-btn" (click)="openModal()">
+             <i class="material-icons">add</i>
+             Añadir Usuario
+           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista por defecto para las otras secciones -->
+    <div *ngSwitchDefault class="admin-body">
+      <div class="card large-card">Inf. Negocio</div>
+      <div class="card large-card">Parámetros Diversos</div>
+      <div class="card full-width-card"></div>
+    </div>
+  </div>
+</div>
+
+<!-- User Edit/Create Modal - Re-enabled -->
+<app-user-modal 
+  *ngIf="isModalOpen" 
+  [user]="editingUser" 
+  (close)="closeModal()"
+  (save)="saveUser($event)">
+</app-user-modal> 

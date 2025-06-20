@@ -1,0 +1,50 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Archivo Global de Estilos para Profit-Syslam */
+/* Creado por Gemini */
+:root {
+  /* ===================== */
+  /* === COLORES BASE === */
+  /* ===================== */
+  --surface-a: #ffffff; /* Fondo principal (blanco) */
+  --surface-b: #f8f9fa; /* Fondo de la barra lateral (gris muy claro) */
+  --surface-border: #dee2e6; /* Color de los bordes */
+  --surface-hover: #e9ecef; /* Color para hover sobre elementos */
+
+  /* ===================== */
+  /* === TEXTO === */
+  /* ===================== */
+  --text-color: #495057;           /* Color de texto principal */
+  --text-color-secondary: #6c757d; /* Color de texto secundario (subtítulos) */
+  
+  /* ===================== */
+  /* === COLOR DE ACENTO === */
+  /* ===================== */
+  --primary-color: #6366F1;             /* Se mantiene el acento índigo, pero se usará menos */
+  --primary-color-text: #ffffff;      
+  
+  /* ===================== */
+  /* === OTROS === */
+  /* ===================== */
+  --border-radius: 12px; /* Un radio de borde más pronunciado como en la imagen */
+}
+
+/* Estilo de Tarjeta Reutilizable */
+.card {
+  background-color: var(--surface-a); /* Fondo blanco */
+  border-radius: var(--border-radius);
+  padding: 1.5rem 2rem;
+  border: 1px solid var(--surface-border);
+  margin-bottom: 2rem; /* Espacio entre tarjetas */
+}
+
+/* Estilos globales para una transición suave y valores por defecto */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background-color: var(--surface-a);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+} 

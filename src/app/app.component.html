@@ -1,0 +1,26 @@
+<div class="container">
+  <nav class="sidebar">
+    <ul>
+      <li (click)="selectMenu('dashboard')">Dashboard</li>
+      <li (click)="toggleSubmenu('ventas')">Ventas
+        <ul *ngIf="openSubmenu === 'ventas'">
+          <li (click)="selectMenu('reportes')">Reportes</li>
+          <li (click)="selectMenu('estadisticas')">Estadísticas</li>
+        </ul>
+      </li>
+      <li (click)="toggleSubmenu('usuarios')">Usuarios
+        <ul *ngIf="openSubmenu === 'usuarios'">
+          <li (click)="selectMenu('listado')">Listado</li>
+          <li (click)="selectMenu('roles')">Roles</li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+  <main class="main-content">
+    <app-dashboard *ngIf="selectedMenu === 'dashboard'"></app-dashboard>
+    <div *ngIf="selectedMenu === 'reportes'">Aquí van los reportes de ventas.</div>
+    <div *ngIf="selectedMenu === 'estadisticas'">Aquí van las estadísticas de ventas.</div>
+    <div *ngIf="selectedMenu === 'listado'">Aquí va el listado de usuarios.</div>
+    <div *ngIf="selectedMenu === 'roles'">Aquí van los roles de usuario.</div>
+  </main>
+</div> 

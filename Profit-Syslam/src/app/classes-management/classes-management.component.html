@@ -1,0 +1,93 @@
+<div class="page-header">
+  <div class="header-content">
+    <h1>Gestión de Clases</h1>
+    <p>Define los tipos de clases que ofreces. Estos datos se sincronizarán con la aplicación móvil.</p>
+  </div>
+  <button class="sync-button" (click)="syncWithApp()" [disabled]="isSyncing">
+    <i *ngIf="!isSyncing" class="material-icons">upload</i>
+    <div *ngIf="isSyncing" class="spinner"></div>
+    <span>{{ isSyncing ? 'Sincronizando...' : 'Sincronizar con la App' }}</span>
+  </button>
+</div>
+
+<div class="card">
+  <div class="grid-container">
+
+    <!-- Columna Izquierda: Formulario de Creación de Clase -->
+    <div class="form-column">
+      <h3 class="column-header">Definir Nueva Clase</h3>
+      <form (ngSubmit)="saveClase()" class="data-form">
+        
+        <div class="form-field">
+          <label for="claseCategory">Categoría</label>
+          <select id="claseCategory" [(ngModel)]="newClase.categoryId" name="claseCategory" required>
+            <option [ngValue]="undefined" disabled>Selecciona una categoría</option>
+            <option *ngFor="let category of existingCategories" [ngValue]="category.id">
+              {{ category.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="claseName">Nombre de la Clase</label>
+          <input id="claseName" type="text" [(ngModel)]="newClase.name" name="claseName" required>
+        </div>
+
+        <div class="form-field">
+          <label for="claseDesc">Descripción</label>
+          <textarea id="claseDesc" [(ngModel)]="newClase.description" name="claseDesc" rows="3"></textarea>
+        </div>
+
+        <div class="form-grid-3-col">
+          <div class="form-field">
+            <label for="claseDuration">Duración (min)</label>
+            <input id="claseDuration" type="number" [(ngModel)]="newClase.duration" name="claseDuration" required>
+          </div>
+          <div class="form-field">
+            <label for="clasePrice">Precio (MXN)</label>
+            <input id="clasePrice" type="number" [(ngModel)]="newClase.price" name="clasePrice" required>
+          </div>
+        </div>
+        
+        <div class="form-grid-2-col">
+          <div class="form-field">
+            <label for="claseDay">Día de la Semana</label>
+            <select id="claseDay" [(ngModel)]="newClase.dayOfWeek" name="claseDay" required>
+              <option *ngFor="let day of daysOfWeek" [value]="day">{{ day }}</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="claseTime">Hora</label>
+            <input id="claseTime" type="time" [(ngModel)]="newClase.time" name="claseTime" required>
+          </div>
+        </div>
+
+        <button type="submit" class="save-button">Guardar Clase</button>
+      </form>
+    </div>
+
+    <!-- Columna Derecha: Lista de Clases -->
+    <div class="list-column">
+      <h3 class="column-header">Clases Definidas</h3>
+      <div class="item-list">
+        <div *ngFor="let clase of existingClases" class="list-item">
+          <div class="item-info">
+            <span class="item-name">{{ clase.name }}</span>
+            <span class="item-category">{{ getCategoryName(clase.categoryId) }}</span>
+            <span class="item-description">{{ clase.description }}</span>
+            <span class="item-schedule">{{ clase.dayOfWeek }} - {{ clase.time }}</span>
+          </div>
+          <div class="item-details">
+            <span class="item-price">${{ clase.price }}</span>
+            <span class="item-duration">{{ clase.duration }} min</span>
+            <div class="item-actions">
+              <button class="action-btn"><i class="material-icons">edit</i></button>
+              <button class="action-btn delete"><i class="material-icons">delete</i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div> 

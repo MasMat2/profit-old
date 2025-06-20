@@ -1,0 +1,50 @@
+.pos-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Productos ocupan 2/3, carrito 1/3 */
+  gap: 2rem;
+  height: calc(100vh - 4rem); /* Ajusta la altura al viewport menos el padding */
+}
+
+/* Columna de Productos */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  background-color: var(--surface-card);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  overflow-y: auto;
+}
+.product-card {
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.product-image { width: 100%; height: 120px; object-fit: cover; border-top-left-radius: var(--border-radius); border-top-right-radius: var(--border-radius); }
+.product-info { padding: 1rem; }
+.product-name { font-weight: 600; display: block; }
+
+/* Columna del Carrito */
+.cart-summary {
+  background-color: var(--surface-card);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+}
+.cart-header { padding: 1rem 1.5rem; border-bottom: 1px solid var(--surface-border); }
+.cart-header h3 { margin: 0; }
+.cart-items { flex-grow: 1; padding: 1rem; overflow-y: auto; }
+.empty-cart { text-align: center; color: var(--text-color-secondary); padding-top: 4rem; }
+.empty-cart i { font-size: 3rem; margin-bottom: 1rem; }
+.cart-item { display: flex; justify-content: space-between; padding: 0.8rem 0.5rem; }
+.item-name { font-weight: 500; }
+.cart-footer { padding: 1.5rem; border-top: 1px solid var(--surface-border); }
+.total-section { display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; }
+.finalize-button { width: 100%; padding: 1rem; background-color: var(--primary-color); color: var(--primary-color-text); border: none; border-radius: var(--border-radius); font-size: 1.1rem; cursor: pointer; }
+.finalize-button:disabled { background-color: var(--surface-d); cursor: not-allowed; } 

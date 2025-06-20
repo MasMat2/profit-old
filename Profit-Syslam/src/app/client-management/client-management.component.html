@@ -1,0 +1,167 @@
+<!-- Vista Principal: Lista de Clientes -->
+<div class="header">
+  <h1 class="title">Gestión de Clientes</h1>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-button" [class.active]="activeTab === 'list'" (click)="activeTab = 'list'">
+    <i class="fas fa-users"></i> Lista de Clientes
+  </button>
+  <button class="tab-button" [class.active]="activeTab === 'documents'" (click)="activeTab = 'documents'">
+    <i class="fas fa-file-alt"></i> Documentos
+  </button>
+  <button class="tab-button" [class.active]="activeTab === 'history'" (click)="activeTab = 'history'">
+    <i class="fas fa-history"></i> Historial
+  </button>
+</div>
+
+<div class="content-area">
+  <div *ngIf="activeTab === 'list'">
+    <div class="toolbar">
+      <input type="text" class="search-input" placeholder="Buscar cliente por nombre o ID...">
+      <button class="add-button" (click)="openWizard()">
+        <i class="fas fa-plus-circle"></i> Agregar Cliente
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID Cliente</th>
+            <th>Nombre Completo</th>
+            <th>Plan Actual</th>
+            <th>Fecha de Inicio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let client of clients">
+            <td>{{ client.id }}</td>
+            <td>{{ client.name }}</td>
+            <td>{{ client.plan }}</td>
+            <td>{{ client.startDate }}</td>
+            <td><span class="status" [ngClass]="client.status">{{ client.status }}</span></td>
+            <td class="actions">
+              <button class="action-button view-button"><i class="fas fa-eye"></i></button>
+              <button class="action-button edit-button"><i class="fas fa-pencil-alt"></i></button>
+              <button class="action-button delete-button"><i class="fas fa-trash-alt"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'documents'">
+    <app-documents></app-documents>
+  </div>
+
+  <div *ngIf="activeTab === 'history'">
+    <app-client-history></app-client-history>
+  </div>
+</div>
+
+<!-- Asistente para Añadir Cliente (Wizard) -->
+<div *ngIf="isWizardOpen" class="wizard-overlay" (click)="closeWizard()">
+  <div class="wizard-container" (click)="$event.stopPropagation()">
+
+    <div class="wizard-header">
+      <h2>Añadir Nuevo Cliente</h2>
+      <button class="close-button" (click)="closeWizard()">&times;</button>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="progress-bar">
+      <div class="step" [class.active]="wizardStep >= 1">
+        <div class="step-number">1</div>
+        <div class="step-label">Datos Personales</div>
+      </div>
+      <div class="progress-line" [class.active]="wizardStep > 1"></div>
+      <div class="step" [class.active]="wizardStep >= 2">
+        <div class="step-number">2</div>
+        <div class="step-label">Selección de Plan</div>
+      </div>
+      <div class="progress-line" [class.active]="wizardStep > 2"></div>
+      <div class="step" [class.active]="wizardStep >= 3">
+        <div class="step-number">3</div>
+        <div class="step-label">Info Adicional</div>
+      </div>
+       <div class="progress-line" [class.active]="wizardStep > 3"></div>
+      <div class="step" [class.active]="wizardStep >= 4">
+        <div class="step-number">4</div>
+        <div class="step-label">Confirmación</div>
+      </div>
+    </div>
+
+    <div class="wizard-content">
+      <div [ngSwitch]="wizardStep">
+        <!-- Paso 1: Datos Personales -->
+        <div *ngSwitchCase="1">
+          <h3 class="step-title">Paso 1: Introduce los datos personales</h3>
+          <div class="wizard-form">
+              <div class="form-grid">
+                  <div class="form-field">
+                      <label for="firstName">Nombre(s)</label>
+                      <input id="firstName" type="text" [(ngModel)]="newClient.firstName" placeholder="Ej. Juan">
+                  </div>
+                  <div class="form-field">
+                      <label for="lastName">Apellidos</label>
+                      <input id="lastName" type="text" [(ngModel)]="newClient.lastName" placeholder="Ej. Pérez García">
+                  </div>
+                  <div class="form-field">
+                      <label for="email">Email</label>
+                      <input id="email" type="email" [(ngModel)]="newClient.email" placeholder="juan.perez@correo.com">
+                  </div>
+                   <div class="form-field">
+                      <label for="phone">Teléfono</label>
+                      <input id="phone" type="tel" [(ngModel)]="newClient.phone" placeholder="Ej. 55 1234 5678">
+                  </div>
+                   <div class="form-field">
+                      <label for="dob">Fecha de Nacimiento</label>
+                      <input id="dob" type="date" [(ngModel)]="newClient.dob">
+                  </div>
+              </div>
+          </div>
+        </div>
+
+        <!-- Paso 2: Selección de Plan -->
+        <div *ngSwitchCase="2">
+          <h3 class="step-title">Paso 2: Elige el plan adecuado</h3>
+           <!-- Aquí iría la lógica de categorías y planes -->
+           <p>Selección de plan (funcionalidad pendiente).</p>
+        </div>
+
+        <!-- Paso 3: Información Adicional -->
+        <div *ngSwitchCase="3">
+          <h3 class="step-title">Paso 3: Información adicional (opcional)</h3>
+          <div class="wizard-form">
+               <div class="form-field">
+                  <label for="medicalNotes">Notas médicas relevantes</label>
+                  <textarea id="medicalNotes" rows="4" [(ngModel)]="newClient.medicalNotes" placeholder="Alergias, condiciones previas, etc."></textarea>
+              </div>
+          </div>
+        </div>
+
+        <!-- Paso 4: Confirmación -->
+        <div *ngSwitchCase="4">
+          <h3 class="step-title">Paso 4: Confirma los datos</h3>
+          <div class="confirmation-summary">
+            <p><strong>Nombre:</strong> {{ newClient.firstName }} {{ newClient.lastName }}</p>
+            <p><strong>Email:</strong> {{ newClient.email }}</p>
+            <p><strong>Teléfono:</strong> {{ newClient.phone }}</p>
+            <!-- ... más datos a confirmar ... -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wizard-footer">
+      <button *ngIf="wizardStep > 1" class="secondary-button" (click)="previousStep()">Anterior</button>
+      <button *ngIf="wizardStep < 4" class="primary-button" (click)="nextStep()">Siguiente</button>
+      <button *ngIf="wizardStep === 4" class="primary-button" (click)="submitWizard()">Finalizar y Guardar</button>
+    </div>
+
+  </div>
+</div> 

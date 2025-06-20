@@ -1,0 +1,37 @@
+<div class="docs-container">
+  <div class="docs-header">
+    <h2 class="docs-title">Gestión de Documentos de Clientes</h2>
+    <p class="docs-subtitle">Busque un cliente para ver y administrar sus documentos.</p>
+  </div>
+
+  <div class="search-section">
+    <input type="text" class="search-input" placeholder="Buscar cliente por nombre o ID...">
+    <button class="search-button">
+      <i class="fas fa-search"></i> Buscar
+    </button>
+  </div>
+
+  <div class="documents-table">
+    <div class="table-header">
+      <div class="table-cell">Tipo de Documento</div>
+      <div class="table-cell">Nombre del Archivo</div>
+      <div class="table-cell">Fecha de Subida</div>
+      <div class="table-cell">Acciones</div>
+    </div>
+    <div class="table-body">
+      <div class="table-row" *ngFor="let doc of documents">
+        <div class="table-cell" data-label="Tipo de Documento">{{ doc.type }}</div>
+        <div class="table-cell" data-label="Nombre del Archivo">{{ doc.name }}</div>
+        <div class="table-cell" data-label="Fecha de Subida">{{ doc.uploadDate }}</div>
+        <div class="table-cell actions" data-label="Acciones">
+          <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+          <button class="action-btn download-btn"><i class="fas fa-download"></i></button>
+          <button class="action-btn delete-btn"><i class="fas fa-trash-alt"></i></button>
+        </div>
+      </div>
+       <div class="empty-state" *ngIf="!documents || documents.length === 0">
+        <p>Seleccione un cliente para ver sus documentos.</p>
+      </div>
+    </div>
+  </div>
+</div> 

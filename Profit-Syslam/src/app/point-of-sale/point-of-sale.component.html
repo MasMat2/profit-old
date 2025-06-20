@@ -1,0 +1,39 @@
+<div class="pos-layout">
+  <!-- Columna de Productos -->
+  <div class="product-grid">
+    <div *ngFor="let product of products" class="product-card" (click)="addToCart(product)">
+      <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+      <div class="product-info">
+        <span class="product-name">{{ product.name }}</span>
+        <span class="product-price">{{ product.price | currency }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Columna del Carrito de Compra -->
+  <div class="cart-summary">
+    <div class="cart-header">
+      <h3>Resumen de Venta</h3>
+    </div>
+    <div class="cart-items">
+      <div *ngIf="cart.length === 0" class="empty-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <p>El carrito está vacío</p>
+      </div>
+      <div *ngFor="let item of cart" class="cart-item">
+        <span class="item-name">{{ item.name }}</span>
+        <span class="item-quantity">x {{ item.quantity }}</span>
+        <span class="item-price">{{ (item.price * item.quantity) | currency }}</span>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="total-section">
+        <span class="total-label">Total</span>
+        <span class="total-amount">{{ getCartTotal() | currency }}</span>
+      </div>
+      <button class="finalize-button" (click)="finalizeSale()" [disabled]="cart.length === 0">
+        Finalizar Venta
+      </button>
+    </div>
+  </div>
+</div> 

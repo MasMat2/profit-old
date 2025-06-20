@@ -1,0 +1,40 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">{{ user ? 'Editar Usuario' : 'Crear Nuevo Usuario' }}</h2>
+      <button class="close-button" (click)="onClose()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" type="text" [(ngModel)]="editedUser.usuario">
+        </div>
+        <div class="form-field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" [(ngModel)]="editedUser.nombre">
+        </div>
+        <div class="form-field">
+          <label for="puesto">Puesto</label>
+          <input id="puesto" type="text" [(ngModel)]="editedUser.puesto">
+        </div>
+        <div class="form-field">
+          <label for="email">E-Mail</label>
+          <input id="email" type="email" [(ngModel)]="editedUser.email">
+        </div>
+         <div class="form-field">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" type="tel" [(ngModel)]="editedUser.telefono">
+        </div>
+        <div class="form-field">
+          <label for="permisos">Permisos</label>
+          <input id="permisos" type="text" [(ngModel)]="editedUser.permisos">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="onClose()">Cancelar</button>
+      <button class="btn-primary" (click)="onSave()">Guardar</button>
+    </div>
+  </div>
+</div> 

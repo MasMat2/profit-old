@@ -1,0 +1,95 @@
+<div class="dashboard-header">
+  <div class="sub-nav">
+    <button (click)="changePeriod('mes')" [class.active]="selectedPeriod === 'mes'">Mes</button>
+    <button (click)="changePeriod('semana')" [class.active]="selectedPeriod === 'semana'">Semana</button>
+    <button (click)="changePeriod('año')" [class.active]="selectedPeriod === 'año'">Año</button>
+  </div>
+  <button class="export-button" (click)="exportData()">
+    <i class="material-icons">download</i>
+    <span>Exportar</span>
+  </button>
+</div>
+
+<div class="dashboard-grid">
+
+  <!-- Tarjeta 1: Audiencia por Género -->
+  <div class="card chart-card">
+    <h3 class="card-header">Audience By Gender</h3>
+    <div class="doughnut-chart-container">
+      <canvas baseChart 
+        [data]="doughnutChartData" 
+        [type]="doughnutChartType" 
+        [options]="doughnutChartOptions">
+      </canvas>
+      <div class="chart-center-text">
+        <div class="text-secondary">All Gender</div>
+        <div class="text-main">17,772,480</div>
+      </div>
+    </div>
+    <div class="chart-legend">
+      <div class="legend-item">
+        <span class="legend-color" style="background-color: #6366F1;"></span>
+        <span class="legend-label">Woman Visitor</span>
+        <span class="legend-value">60%</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background-color: #34D399;"></span>
+        <span class="legend-label">Men Visitor</span>
+        <span class="legend-value">40%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tarjeta 2: Ranking Global -->
+  <div class="card rank-card">
+    <h3 class="card-header">Global Rank</h3>
+    <div class="rank-list-header">
+      <span>Country</span>
+      <span>Percentage</span>
+    </div>
+    <ul class="rank-list">
+      <li *ngFor="let item of globalRankData">
+        <span class="country-name">{{ item.country }}</span>
+        <div class="progress-bar-container">
+          <div class="progress-bar" [style.width.%]="item.percentage" [style.background-color]="item.color"></div>
+        </div>
+        <span class="rank-value">{{ item.value | number }}</span>
+        <span class="rank-percentage">{{ item.percentage }}%</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Tarjeta 3: Visitas por Dispositivo -->
+  <div class="card device-card">
+    <h3 class="card-header">Visit by Device</h3>
+    <div class="total-visits-container">
+      <div class="total-visits-label">Total Visit</div>
+      <div class="total-visits-value">{{ totalVisits }}</div>
+      <div class="total-visits-trend up">+64%</div>
+    </div>
+    <div class="device-charts-container">
+      <div class="device-chart-item">
+        <div class="device-label">Web <span class="trend up">+24%</span></div>
+        <div class="mini-chart-wrapper">
+          <canvas baseChart [data]="webVisitsData" [type]="barChartType" [options]="barChartOptions"></canvas>
+        </div>
+        <div class="device-percentage">44%</div>
+      </div>
+      <div class="device-chart-item">
+        <div class="device-label">Mobile <span class="trend down">-16%</span></div>
+        <div class="mini-chart-wrapper">
+          <canvas baseChart [data]="mobileVisitsData" [type]="barChartType" [options]="barChartOptions"></canvas>
+        </div>
+        <div class="device-percentage">36%</div>
+      </div>
+      <div class="device-chart-item">
+        <div class="device-label">Tablet <span class="trend up">+12%</span></div>
+        <div class="mini-chart-wrapper">
+          <canvas baseChart [data]="tabletVisitsData" [type]="barChartType" [options]="barChartOptions"></canvas>
+        </div>
+        <div class="device-percentage">20%</div>
+      </div>
+    </div>
+  </div>
+
+</div> 

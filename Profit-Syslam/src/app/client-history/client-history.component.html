@@ -1,0 +1,83 @@
+<div class="history-container">
+  <div class="history-header">
+    <h2 class="history-title">Historial del Cliente</h2>
+    <p class="history-subtitle">Busca un cliente para ver su historial de membresías y pagos.</p>
+  </div>
+
+  <!-- Buscador de Cliente -->
+  <div class="search-section">
+    <input type="text" class="search-input" placeholder="Buscar cliente por nombre o ID...">
+    <button class="search-button"><i class="fas fa-search"></i> Buscar</button>
+  </div>
+
+  <!-- Contenido del Historial (aparece después de buscar) -->
+  <div class="history-content">
+    <div class="client-info-card">
+      <div class="client-avatar">
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="client-details">
+        <h3 class="client-name">Juan Pérez García</h3>
+        <p class="client-meta">ID: CF-1023 | Miembro desde: 2023-01-15</p>
+      </div>
+    </div>
+
+    <!-- Navegación de Sub-Pestañas -->
+    <div class="sub-tab-nav">
+      <button class="sub-tab-button" [class.active]="activeSubTab === 'memberships'" (click)="activeSubTab = 'memberships'">Membresías Adquiridas</button>
+      <button class="sub-tab-button" [class.active]="activeSubTab === 'payments'" (click)="activeSubTab = 'payments'">Pagos Realizados</button>
+    </div>
+
+    <!-- Contenido de las Sub-Pestañas -->
+    <div class="sub-tab-content">
+      <!-- Tabla de Membresías -->
+      <div *ngIf="activeSubTab === 'memberships'">
+        <div class="history-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de Membresía</th>
+                <th>Fecha de Inicio</th>
+                <th>Fecha de Fin</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let m of memberships">
+                <td>{{ m.plan }}</td>
+                <td>{{ m.startDate }}</td>
+                <td>{{ m.endDate }}</td>
+                <td><span class="status" [ngClass]="m.status">{{ m.status }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Tabla de Pagos -->
+      <div *ngIf="activeSubTab === 'payments'">
+        <div class="history-table">
+          <table>
+            <thead>
+              <tr>
+                <th>ID de Transacción</th>
+                <th>Fecha de Pago</th>
+                <th>Concepto</th>
+                <th>Monto</th>
+                <th>Método</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of payments">
+                <td>{{ p.id }}</td>
+                <td>{{ p.date }}</td>
+                <td>{{ p.concept }}</td>
+                <td>{{ p.amount | currency }}</td>
+                <td><i [class]="p.methodIcon"></i> {{ p.method }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

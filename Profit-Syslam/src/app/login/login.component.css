@@ -1,0 +1,80 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--surface-ground);
+}
+
+.login-box {
+  background: var(--surface-card);
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-elevation-2);
+  text-align: center;
+  width: 360px;
+  border: 1px solid var(--surface-border);
+}
+
+.logo {
+  max-width: 150px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-ground);
+  color: var(--text-color);
+  border-radius: var(--border-radius);
+  box-sizing: border-box;
+  transition: box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  box-shadow: var(--primary-focus-ring);
+  border-color: var(--primary-color);
+}
+
+.error-message {
+  color: #f87171; /* Un rojo más brillante para temas oscuros */
+  margin-bottom: 15px;
+  font-size: 0.875rem;
+}
+
+.login-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--primary-color);
+  color: var(--primary-color-text);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-button:hover {
+  filter: brightness(1.1);
+}

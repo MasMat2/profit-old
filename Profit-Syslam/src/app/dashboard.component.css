@@ -1,0 +1,431 @@
+/* Estilos para el DashboardComponent */ 
+
+/* Contenedor principal del Dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+/* Estilos comunes para las tarjetas */
+.card-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+}
+
+/* Tarjeta 1: Gráfico de Dona */
+.doughnut-chart-container {
+  position: relative;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.chart-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.chart-center-text .text-secondary {
+  font-size: 1rem;
+  color: var(--text-color-secondary);
+}
+
+.chart-center-text .text-main {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-label {
+  color: var(--text-color-secondary);
+}
+
+.legend-value {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Tarjeta 2: Ranking Global */
+.rank-list-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  padding: 0 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.rank-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rank-list li {
+  display: grid;
+  grid-template-columns: 100px 1fr 60px 40px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.country-name {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.rank-value, .rank-percentage {
+  text-align: right;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.rank-percentage {
+  font-weight: 600;
+}
+
+/* Tarjeta 3: Visitas por Dispositivo */
+.total-visits-container {
+  text-align: center;
+  padding: 1rem 0 2rem 0;
+  border-bottom: 1px solid var(--surface-border);
+  margin-bottom: 2rem;
+}
+
+.total-visits-label {
+  color: var(--text-color-secondary);
+  font-size: 1rem;
+}
+
+.total-visits-value {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.total-visits-trend {
+  font-weight: 600;
+}
+
+.trend.up { color: #34D399; }
+.trend.down { color: #F87171; }
+
+.device-charts-container {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.device-chart-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.device-label {
+  font-weight: 500;
+  color: var(--text-color-secondary);
+}
+
+.device-label .trend {
+  font-size: 0.8rem;
+  margin-left: 0.25rem;
+}
+
+.mini-chart-wrapper {
+  width: 60px;
+  height: 80px;
+}
+
+.device-percentage {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ================================= */
+/* === ESTILOS PARA EL SUBMENÚ === */
+/* ================================= */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.sub-nav {
+  display: flex;
+  gap: 0.5rem;
+  background-color: var(--surface-b);
+  padding: 0.5rem;
+  border-radius: var(--border-radius);
+}
+
+.sub-nav button {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  color: var(--text-color-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sub-nav button:hover {
+  color: var(--text-color);
+  background-color: var(--surface-c);
+}
+
+.sub-nav button.active {
+  background-color: var(--surface-card);
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.export-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--primary-color-text);
+  color: var(--text-color);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.export-button:hover {
+  background-color: var(--surface-hover);
+}
+
+.export-button .material-icons {
+  font-size: 20px;
+}
+
+/* Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+/* Estilos comunes para las tarjetas */
+.card-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+}
+
+/* Tarjeta 1: Gráfico de Dona */
+.doughnut-chart-container {
+  position: relative;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.chart-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.chart-center-text .text-secondary {
+  font-size: 1rem;
+  color: var(--text-color-secondary);
+}
+
+.chart-center-text .text-main {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-label {
+  color: var(--text-color-secondary);
+}
+
+.legend-value {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Tarjeta 2: Ranking Global */
+.rank-list-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  padding: 0 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.rank-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rank-list li {
+  display: grid;
+  grid-template-columns: 100px 1fr 60px 40px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.country-name {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.rank-value, .rank-percentage {
+  text-align: right;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.rank-percentage {
+  font-weight: 600;
+}
+
+/* Tarjeta 3: Visitas por Dispositivo */
+.total-visits-container {
+  text-align: center;
+  padding: 1rem 0 2rem 0;
+  border-bottom: 1px solid var(--surface-border);
+  margin-bottom: 2rem;
+}
+
+.total-visits-label {
+  color: var(--text-color-secondary);
+  font-size: 1rem;
+}
+
+.total-visits-value {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.total-visits-trend {
+  font-weight: 600;
+}
+
+.trend.up { color: #34D399; }
+.trend.down { color: #F87171; }
+
+.device-charts-container {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.device-chart-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.device-label {
+  font-weight: 500;
+  color: var(--text-color-secondary);
+}
+
+.device-label .trend {
+  font-size: 0.8rem;
+  margin-left: 0.25rem;
+}
+
+.mini-chart-wrapper {
+  width: 60px;
+  height: 80px;
+}
+
+.device-percentage {
+  font-size: 1.25rem;
+  font-weight: 600;
+} 

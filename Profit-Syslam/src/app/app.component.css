@@ -1,0 +1,440 @@
+/* Estructura principal de la aplicación */
+:host {
+  display: block;
+  height: 100vh;
+  width: 100vw;
+}
+
+.main-layout {
+  display: flex;
+  height: 100%;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: #f3f4f8; /* Color de fondo azul-grisáceo claro */
+  border-right: none; /* Sin borde */
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 2rem;
+  background-color: var(--surface-ground);
+  overflow-y: auto; /* Permite scroll si el contenido es muy largo */
+}
+
+/* Logo - centrado y con más espacio */
+.logo-container {
+  padding: 20px 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(34,36,38,.15);
+}
+
+.logo-container img {
+  width: 80px;  /* Increased width */
+  height: 80px; /* Increased height */
+  object-fit: contain; /* Ensures the image scales correctly */
+}
+
+.logo-container h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--text-color);
+}
+
+/* Navegación Principal */
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #4b5563; /* Texto más oscuro */
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-item i {
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+  color: #9da5b5; /* Iconos grisáceos */
+}
+
+.nav-item:hover {
+  background-color: transparent; /* Sin hover de fondo */
+  color: var(--primary-color);
+}
+
+.nav-item:hover i {
+  color: var(--primary-color);
+}
+
+.nav-item.active {
+  background-color: var(--primary-color-light); /* Un fondo muy sutil, como en la referencia */
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.nav-item.active i {
+  color: var(--primary-color);
+}
+
+/* Estilos para el Acordeón */
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-header .nav-item {
+  flex-grow: 1;
+}
+
+.accordion-header > i.fas {
+  color: #9da5b5;
+}
+
+.accordion-header > i.fas.rotated {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+  padding-left: 1rem; /* Indentación para sub-items */
+}
+
+.accordion-content.show {
+  max-height: 200px; /* Ajusta según el número de sub-items */
+}
+
+.sub-item {
+  padding-left: 2.7rem; /* Mayor indentación */
+}
+
+.sub-item.active {
+  background-color: transparent; /* Sin fondo */
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* ================== Sidebar ================== */
+.sidebar {
+  width: 280px;
+  background-color: var(--surface-b);
+  border-right: 1px solid var(--surface-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  height: 80px;
+}
+
+.sidebar-header img {
+  height: 60px;
+}
+
+.sidebar-header .logo-text {
+  margin-left: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.menu-container {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.section-title {
+  padding: 0 1rem;
+  margin: 1.5rem 0 0.75rem 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-color-secondary);
+  text-transform: uppercase;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  margin: 0.2rem 0;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  color: var(--text-color-secondary);
+  transition: all 0.2s ease-in-out;
+  font-weight: 600; /* Letra un poco más gruesa */
+}
+
+.sidebar li .material-icons {
+  margin-right: 1rem;
+  font-size: 20px;
+}
+
+.sidebar li:hover {
+  color: var(--text-color);
+}
+
+/* El estilo clave de la imagen de referencia */
+.sidebar li.active {
+  background-color: var(--surface-a); /* Fondo blanco */
+  color: var(--text-color); /* Texto oscuro */
+}
+
+/* ================== Main Content ================== */
+.main-content {
+  flex-grow: 1;
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+  background-color: var(--surface-b);
+}
+
+.content-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 2rem 0;
+}
+
+/* ================== Topbar ================== */
+.layout-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  height: 60px;
+  background-color: var(--surface-card);
+  border-bottom: 1px solid var(--surface-border);
+  flex-shrink: 0;
+}
+
+.layout-topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.layout-topbar-logo img {
+  height: 35px;
+}
+
+.layout-topbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.layout-topbar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  color: var(--text-color-secondary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.layout-topbar-button:hover {
+  background-color: var(--surface-hover);
+  color: var(--text-color);
+}
+
+.layout-topbar-button span {
+  display: none; /* Ocultar texto, solo mostrar iconos */
+}
+
+/* ================== Main Container ================== */
+.layout-main-container {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden; /* Evitar scrollbars dobles */
+}
+
+/* General App Layout */
+.app-container {
+  display: flex;
+  height: 100vh;
+  background-color: var(--primary-bg); /* Usar variable */
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 280px;
+  background-color: var(--secondary-bg); /* Usar variable */
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color); /* Usar variable */
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-color); /* Usar variable */
+}
+
+.sidebar-header .logo {
+  height: 45px;
+}
+
+.sidebar-header .logo-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-text); /* Usar variable */
+}
+
+.menu-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Custom Scrollbar */
+.menu-container::-webkit-scrollbar {
+  width: 8px;
+}
+.menu-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.menu-container::-webkit-scrollbar-thumb {
+  background: #c1cbe0;
+  border-radius: 4px;
+}
+.menu-container::-webkit-scrollbar-thumb:hover {
+  background: #a6b1c9;
+}
+
+.menu-section {
+  margin-bottom: 1rem;
+}
+
+.menu-section-header {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9da5b5; /* Color de texto grisáceo para headers */
+  text-transform: uppercase;
+  padding: 0 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-text); /* Usar variable */
+}
+
+/* Controles de la cabecera */
+.header-controls { display: flex; align-items: center; gap: 20px; }
+.control-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-text);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.control-icon:hover {
+  color: var(--primary-text);
+}
+.user-profile { width: 36px; height: 36px; background-color: var(--secondary-text); border-radius: 50%; }
+
+/* Platzhalter für Icons oben rechts */
+.header-controls { display: flex; align-items: center; gap: 20px; }
+.control-icon { width: 24px; height: 24px; background-color: #cbd5e0; border-radius: 50%; }
+.user-profile { width: 36px; height: 36px; background-color: var(--secondary-text); border-radius: 50%; } /* Usar variable */
+
+.menu-items li {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem; /* Aumentado el padding vertical */
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  margin: 0.25rem 0; /* Añadido un pequeño margen vertical */
+  transition: background-color 0.2s, color 0.2s;
+  color: var(--text-color-secondary);
+}
+
+.menu-items li:hover {
+  color: var(--text-color);
+}
+
+.menu-items li.active {
+  background-color: var(--surface-hover);
+  color: var(--primary-color);
+}
+
+.menu-items li.parent {
+  display: flex;
+  justify-content: space-between;
+}
+
+.expand-icon {
+  transition: transform 0.2s ease-in-out;
+}
+
+.submenu {
+  list-style-type: none;
+  padding-left: 1.5rem; /* Indentación del submenú */
+  max-height: 500px;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+.submenu li {
+  padding-left: 2.5rem; /* Indentación de los items del submenú */
+}
+
+/* Footer del Sidebar */
+.sidebar-footer {
+  margin-top: auto; /* Empuja este contenedor hacia abajo */
+  padding-top: 1rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.logout-btn:hover {
+  background-color: transparent;
+  color: #ef4444;
+}
+
+.logout-btn:hover i { color: #ef4444 !important; } 
