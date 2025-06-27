@@ -26,17 +26,23 @@
   overflow-y: auto; /* Permite scroll si el contenido es muy largo */
 }
 
-/* Logo - centrado y con más espacio */
+.page-content-wrapper {
+  width: 100%;
+  max-width: 1600px; /* Ancho máximo para el contenido */
+  margin: 0 auto;   /* Centra el contenedor horizontalmente */
+}
+
+/* Logo - centrado y con espacio ajustado */
 .logo-container {
-  padding: 20px 0;
+  padding: 1rem 0; /* Padding vertical reducido para quitar espacio en blanco */
   text-align: center;
-  border-bottom: 1px solid rgba(34,36,38,.15);
+  margin-bottom: 1rem;
 }
 
 .logo-container img {
-  width: 80px;  /* Increased width */
-  height: 80px; /* Increased height */
-  object-fit: contain; /* Ensures the image scales correctly */
+  height: 80px; 
+  width: auto;
+  object-fit: contain;
 }
 
 .logo-container h1 {
@@ -136,7 +142,7 @@
 .sidebar {
   width: 280px;
   background-color: var(--surface-b);
-  border-right: 1px solid var(--surface-border);
+  border-right: 1px solid #e5e7eb; /* Color de borde más visible */
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -148,13 +154,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 0.5rem; /* Reducido de 1rem */
   margin-bottom: 1rem;
-  height: 80px;
+  height: auto; /* Ajustará la altura al contenido */
 }
 
 .sidebar-header img {
-  height: 60px;
+  height: 80px;
 }
 
 .sidebar-header .logo-text {
@@ -214,9 +220,9 @@
 /* ================== Main Content ================== */
 .main-content {
   flex-grow: 1;
-  padding: 2rem 2.5rem;
+  padding: 2rem;
+  background-color: var(--surface-ground);
   overflow-y: auto;
-  background-color: var(--surface-b);
 }
 
 .content-header h1 {
@@ -349,12 +355,12 @@
 }
 
 .menu-section-header {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #9da5b5; /* Color de texto grisáceo para headers */
-  text-transform: uppercase;
   padding: 0 1rem;
-  margin-bottom: 0.5rem;
+  margin: 1.5rem 0 0.75rem 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-color-secondary);
+  text-transform: uppercase;
 }
 
 .header-title {

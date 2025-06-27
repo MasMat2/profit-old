@@ -1,0 +1,53 @@
+<div class="page-container">
+    <h2 class="page-title">Gestión de Membresías</h2>
+
+    <div class="summary-cards">
+        <div class="summary-card" (click)="applyFilter('active')" [class.active]="activeFilter === 'active'">
+            <div class="card-value">{{ activeCount }}</div>
+            <div class="card-label">Socios Activos</div>
+            <i class="fas fa-user-check card-icon"></i>
+        </div>
+        <div class="summary-card expiring" (click)="applyFilter('expiring')" [class.active]="activeFilter === 'expiring'">
+            <div class="card-value">{{ expiringCount }}</div>
+            <div class="card-label">Próximos a Vencer</div>
+            <i class="fas fa-user-clock card-icon"></i>
+        </div>
+        <div class="summary-card expired" (click)="applyFilter('expired')" [class.active]="activeFilter === 'expired'">
+            <div class="card-value">{{ expiredCount }}</div>
+            <div class="card-label">Vencidos</div>
+            <i class="fas fa-user-times card-icon"></i>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="clients-table">
+            <thead>
+                <tr>
+                    <th>ID Cliente</th>
+                    <th>Nombre</th>
+                    <th>Plan</th>
+                    <th>Fecha de Inicio</th>
+                    <th>Fecha de Vencimiento</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let client of filteredClients">
+                    <td>{{ client.id }}</td>
+                    <td>{{ client.name }}</td>
+                    <td>{{ client.plan }}</td>
+                    <td>{{ client.startDate | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ client.endDate | date:'dd/MM/yyyy' }}</td>
+                    <td>
+                        <span class="status-badge" [ngClass]="client.status === 'Activo' ? 'status-active' : 'status-inactive'">
+                            {{ client.status }}
+                        </span>
+                    </td>
+                </tr>
+                <tr *ngIf="filteredClients.length === 0">
+                    <td colspan="6" class="no-results">No se encontraron clientes para este filtro.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div> 

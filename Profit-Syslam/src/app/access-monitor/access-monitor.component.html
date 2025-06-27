@@ -1,0 +1,33 @@
+<div class="monitor-container">
+  <div class="monitor-header">
+    <h1><i class="fas fa-video"></i> Monitor de Acceso</h1>
+    <div class="status-indicator">
+      <span class="live-dot"></span>
+      RECIBIENDO DATOS...
+    </div>
+  </div>
+
+  <div class="log-grid">
+    <div *ngFor="let event of accessLog; trackBy: trackEventById" class="log-entry" [ngClass]="event.status">
+      <div class="log-photo">
+        <img [src]="event.photoUrl" alt="Foto de {{ event.clientName }}">
+      </div>
+      <div class="log-details">
+        <h3 class="client-name">{{ event.clientName }}</h3>
+        <p class="timestamp">{{ event.time | date:'medium' }}</p>
+      </div>
+      <div class="log-status">
+        <span class="status-badge" [ngClass]="event.status">
+          <i class="fas" [ngClass]="{'fa-check-circle': event.status === 'granted', 'fa-times-circle': event.status === 'denied'}"></i>
+          {{ event.status === 'granted' ? 'ACCESO CONCEDIDO' : 'ACCESO DENEGADO' }}
+        </span>
+        <p class="reason">{{ event.reason }}</p>
+      </div>
+    </div>
+
+    <div *ngIf="accessLog.length === 0" class="no-events">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Esperando primer evento de acceso...</p>
+    </div>
+  </div>
+</div> 

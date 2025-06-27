@@ -1,0 +1,49 @@
+<div class="ticket-container" id="ticket-to-print">
+    <div class="ticket-header">
+      <img src="assets/logo.png" alt="Logo" class="logo">
+      <h2>Profit-Syslam</h2>
+      <p>Avenida Siempreviva 742, Springfield</p>
+      <p>Tel: (555) 123-4567</p>
+      <p>RFC: PSG123456XYZ</p>
+    </div>
+    <div class="ticket-body">
+      <h3>Recibo de Pago</h3>
+      <p><strong>Fecha:</strong> {{ currentDate | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p *ngIf="data?.clientName"><strong>Cliente:</strong> {{ data?.clientName }}</p>
+      <hr>
+      <table>
+        <thead>
+          <tr>
+            <th>Cant.</th>
+            <th>Descripción</th>
+            <th class="text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of data?.items">
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.description }}</td>
+            <td class="text-right">{{ item.price * item.quantity | currency }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+      <div class="total-section">
+        <p *ngIf="data?.subtotal">Subtotal: <span>{{ data?.subtotal | currency }}</span></p>
+        <p *ngIf="data?.tax">Impuestos: <span>{{ data?.tax | currency }}</span></p>
+        <p><strong>Total:</strong> <span>{{ data?.total | currency }}</span></p>
+      </div>
+      <div class="payment-method">
+          <p><strong>Método de Pago:</strong> {{ data?.paymentMethod || 'No especificado' }}</p>
+          <p *ngIf="data?.paymentReference"><strong>Referencia:</strong> {{ data?.paymentReference }}</p>
+      </div>
+    </div>
+    <div class="ticket-footer">
+      <p>¡Gracias por su preferencia!</p>
+    </div>
+  </div>
+  <div class="print-button-container" *ngIf="showPrintButton">
+      <button (click)="printAsPopup()" class="primary-button">
+        <i class="fas fa-print"></i> Imprimir Ticket
+      </button>
+  </div> 

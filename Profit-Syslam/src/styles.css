@@ -1,50 +1,106 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* Archivo Global de Estilos para Profit-Syslam */
-/* Creado por Gemini */
+/* --------------------------------------------- */
+
+/* Importar la fuente Inter desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* --- VARIABLES DE COLOR --- */
 :root {
-  /* ===================== */
-  /* === COLORES BASE === */
-  /* ===================== */
-  --surface-a: #ffffff; /* Fondo principal (blanco) */
-  --surface-b: #f8f9fa; /* Fondo de la barra lateral (gris muy claro) */
-  --surface-border: #dee2e6; /* Color de los bordes */
-  --surface-hover: #e9ecef; /* Color para hover sobre elementos */
+  /* Paleta Principal */
+  --primary-color: #F97316; /* Naranja vibrante (Tailwind Orange 600) */
+  --primary-color-text: #FFFFFF;
 
-  /* ===================== */
-  /* === TEXTO === */
-  /* ===================== */
-  --text-color: #495057;           /* Color de texto principal */
-  --text-color-secondary: #6c757d; /* Color de texto secundario (subtítulos) */
+  /* Superficies */
+  --surface-a: #FFFFFF; /* Fondo de tarjetas, modales, etc. */
+  --surface-b: #F7F9FC; /* Fondo principal de la app */
+  --surface-c: #E0E7FF; /* Elementos sutiles, divisores (un poco más oscuro) */
+  --surface-d: #D1D9E6; /* Elementos deshabilitados */
+  --surface-e: #2C3E50; /* Alternativo oscuro */
   
-  /* ===================== */
-  /* === COLOR DE ACENTO === */
-  /* ===================== */
-  --primary-color: #6366F1;             /* Se mantiene el acento índigo, pero se usará menos */
-  --primary-color-text: #ffffff;      
+  --surface-border: #CBD5E1; /* Borde más visible (Tailwind Slate 300) */
+  --surface-hover: #F0F4F9;
+
+  /* Texto */
+  --text-color: #2C3E50; /* Principal, oscuro y legible */
+  --text-color-secondary: #8A9BAB; /* Secundario, más claro */
   
-  /* ===================== */
-  /* === OTROS === */
-  /* ===================== */
-  --border-radius: 12px; /* Un radio de borde más pronunciado como en la imagen */
+  /* Otros */
+  --border-radius: 8px;
+  --focus-ring-color: #FDBA74; /* Naranja más claro para el foco */
 }
 
-/* Estilo de Tarjeta Reutilizable */
-.card {
-  background-color: var(--surface-a); /* Fondo blanco */
-  border-radius: var(--border-radius);
-  padding: 1.5rem 2rem;
-  border: 1px solid var(--surface-border);
-  margin-bottom: 2rem; /* Espacio entre tarjetas */
-}
 
-/* Estilos globales para una transición suave y valores por defecto */
-body {
+/* --- ESTILOS GENERALES Y RESET --- */
+body, html {
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  background-color: var(--surface-a);
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background-color: var(--surface-b);
   color: var(--text-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+/* --- ESTILOS PARA LA BARRA DE SCROLL --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-c);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--surface-d);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #AEB6BF;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--primary-color);
+  color: var(--primary-color-text);
+  border: none;
+  border-radius: 999px; /* Totalmente redondeado */
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.primary-button:hover {
+  background-color: var(--primary-color-darker);
+  box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--primary-color) 40%, transparent);
+  transform: translateY(-2px);
+}
+.primary-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px -1px color-mix(in srgb, var(--primary-color) 30%, transparent);
+}
+.primary-button .material-icons {
+  font-size: 22px;
 } 

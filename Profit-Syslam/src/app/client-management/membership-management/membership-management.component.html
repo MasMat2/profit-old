@@ -1,0 +1,71 @@
+<div class="membership-container">
+  <!-- Cabecera y Filtros -->
+  <div class="header-controls">
+    <div>
+      <h3>Gestión de Membresías</h3>
+      <p>Supervisa, renueva y gestiona todas las membresías de tus clientes.</p>
+    </div>
+    <div class="controls-group">
+      <!-- Campo de Búsqueda -->
+      <div class="search-bar-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-input" placeholder="Buscar por cliente o plan..."
+               [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()">
+      </div>
+      <!-- Filtros de Estado -->
+      <div class="filter-buttons">
+        <button (click)="filterMemberships('all')" [class.active]="activeFilter === 'all'">Todas</button>
+        <button (click)="filterMemberships('active')" [class.active]="activeFilter === 'active'">Activas</button>
+        <button (click)="filterMemberships('expiring')" [class.active]="activeFilter === 'expiring'">Próx. a Vencer</button>
+        <button (click)="filterMemberships('expired')" [class.active]="activeFilter === 'expired'">Vencidas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de Membresías -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Plan</th>
+          <th>Periodo Actual</th>
+          <th>Próximo Cobro</th>
+          <th>Estado</th>
+          <th>Renov. Autom.</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mem of filteredMemberships">
+          <td>
+            <div class="client-info">
+              <span class="client-name">{{ mem.clientName }}</span>
+              <span class="client-id">ID: {{ mem.clientId }}</span>
+            </div>
+          </td>
+          <td>{{ mem.planName }}</td>
+          <td>{{ mem.startDate | date:'d/MMM/y' }} - {{ mem.endDate | date:'d/MMM/y' }}</td>
+          <td>{{ mem.nextBillingDate | date:'d/MMM/y' }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(mem.status)">{{ mem.status }}</span>
+          </td>
+          <td>
+            <label class="switch">
+              <input type="checkbox" [checked]="mem.autoRenew" (change)="toggleAutoRenew(mem.id)">
+              <span class="slider round"></span>
+            </label>
+          </td>
+          <td>
+            <button class="secondary-button small" (click)="renewMembership(mem.id)" [disabled]="!mem.autoRenew || mem.status === 'Vencida'">
+              Cobrar Ahora
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredMemberships.length === 0">
+            <td colspan="7" class="no-results">No se encontraron membresías con el filtro seleccionado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> 

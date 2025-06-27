@@ -1,0 +1,177 @@
+.membership-container {
+    padding: 1.5rem 2rem;
+  }
+  
+  /* --- Cabecera y Filtros --- */
+  .header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+  
+  .controls-group {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .search-bar-container {
+    position: relative;
+    width: 300px;
+  }
+  
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-color-secondary);
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--surface-border);
+    background-color: var(--surface-a);
+    color: var(--text-color);
+    font-size: 0.9rem;
+  }
+  
+  .header-controls h3 { margin: 0 0 0.25rem 0; font-size: 1.5rem; }
+  .header-controls p { margin: 0; color: var(--text-color-secondary); }
+  
+  .filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    background-color: var(--surface-a);
+    padding: 0.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--surface-border);
+  }
+  
+  .filter-buttons button {
+    border: none;
+    background-color: transparent;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-color-secondary);
+  }
+  
+  .filter-buttons button:hover {
+    background-color: var(--surface-hover);
+    color: var(--text-color);
+  }
+  
+  .filter-buttons button.active {
+    background-color: var(--primary-color);
+    color: var(--primary-color-text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  /* --- Tabla --- */
+  .table-container {
+    background-color: var(--surface-a);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--surface-border);
+    overflow: hidden; /* para que el radio de borde se aplique a la tabla */
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  th, td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--surface-border);
+  }
+  
+  th {
+    background-color: var(--surface-b);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-color-secondary);
+    font-weight: 600;
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .client-info .client-name { font-weight: 600; }
+  .client-info .client-id { font-size: 0.8rem; color: var(--text-color-secondary); display: block; }
+  
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-color-secondary);
+  }
+  
+  /* --- Etiquetas de Estado --- */
+  .status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+  .status-active { background-color: #DCFCE7; color: #16A34A; }
+  .status-expiring { background-color: #FEF3C7; color: #D97706; }
+  .status-expired { background-color: #FEE2E2; color: #DC2626; }
+  .status-inactive { background-color: #E5E7EB; color: #4B5563; }
+  
+  
+  /* --- Interruptor (Switch) --- */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+  }
+  .switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+  }
+  input:checked + .slider {
+    background-color: var(--primary-color);
+  }
+  input:focus + .slider {
+    box-shadow: 0 0 1px var(--primary-color);
+  }
+  input:checked + .slider:before {
+    transform: translateX(14px);
+  }
+  .slider.round { border-radius: 34px; }
+  .slider.round:before { border-radius: 50%; }
+  
+  .secondary-button.small {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+  }

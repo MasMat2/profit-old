@@ -1,39 +1,67 @@
-<div class="pos-layout">
-  <!-- Columna de Productos -->
-  <div class="product-grid">
-    <div *ngFor="let product of products" class="product-card" (click)="addToCart(product)">
-      <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
-      <div class="product-info">
-        <span class="product-name">{{ product.name }}</span>
-        <span class="product-price">{{ product.price | currency }}</span>
-      </div>
+<div class="pos-container">
+    <div class="products-grid">
+        <div *ngFor="let product of products" class="product-card" (click)="addToCart(product)">
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-price">{{ product.price | currency }}</div>
+        </div>
     </div>
-  </div>
 
-  <!-- Columna del Carrito de Compra -->
-  <div class="cart-summary">
-    <div class="cart-header">
-      <h3>Resumen de Venta</h3>
+    <div class="sale-summary">
+        <div *ngIf="!saleCompleted; else saleSuccess">
+            <h3 class="summary-title">Resumen de Venta</h3>
+            <div class="cart-items">
+                <div *ngIf="cart.length === 0" class="empty-cart">
+                    El carrito está vacío
+                </div>
+                <div *ngFor="let item of cart" class="cart-item">
+                    <span class="item-qty">{{ item.quantity }}x</span>
+                    <span class="item-name">{{ item.name }}</span>
+                    <span class="item-price">{{ item.price * item.quantity | currency }}</span>
+                </div>
+            </div>
+            <div class="totals">
+                <div class="total-line">
+                    <span>Subtotal</span>
+                    <span>{{ subtotal | currency }}</span>
+                </div>
+                <div class="total-line">
+                    <span>Impuestos (16%)</span>
+                    <span>{{ tax | currency }}</span>
+                </div>
+                <div class="total-line grand-total">
+                    <span>Total</span>
+                    <span>{{ total | currency }}</span>
+                </div>
+            </div>
+            <button class="finalize-button" (click)="finalizeSale()" [disabled]="cart.length === 0">
+                Finalizar Venta
+            </button>
+        </div>
+
+        <ng-template #saleSuccess>
+            <div class="success-container">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>¡Venta Registrada!</h3>
+                <p>La venta se ha completado con éxito.</p>
+                <div class="success-actions">
+                    <button class="primary-button" (click)="viewReceipt()">
+                        <i class="fas fa-receipt"></i> Ver Recibo
+                    </button>
+                    <button class="secondary-button" (click)="startNewSale()">
+                        <i class="fas fa-plus"></i> Iniciar Nueva Venta
+                    </button>
+                </div>
+            </div>
+        </ng-template>
     </div>
-    <div class="cart-items">
-      <div *ngIf="cart.length === 0" class="empty-cart">
-        <i class="fas fa-shopping-cart"></i>
-        <p>El carrito está vacío</p>
-      </div>
-      <div *ngFor="let item of cart" class="cart-item">
-        <span class="item-name">{{ item.name }}</span>
-        <span class="item-quantity">x {{ item.quantity }}</span>
-        <span class="item-price">{{ (item.price * item.quantity) | currency }}</span>
-      </div>
+</div>
+
+<!-- Ticket Preview Modal -->
+<div class="modal-overlay" *ngIf="showTicketModal" (click)="startNewSale()">
+    <div class="modal-content ticket-modal-content" (click)="$event.stopPropagation()">
+        <button class="close-button" (click)="startNewSale()">&times;</button>
+        <app-ticket [data]="ticketData" [showPrintButton]="true"></app-ticket>
     </div>
-    <div class="cart-footer">
-      <div class="total-section">
-        <span class="total-label">Total</span>
-        <span class="total-amount">{{ getCartTotal() | currency }}</span>
-      </div>
-      <button class="finalize-button" (click)="finalizeSale()" [disabled]="cart.length === 0">
-        Finalizar Venta
-      </button>
-    </div>
-  </div>
 </div> 

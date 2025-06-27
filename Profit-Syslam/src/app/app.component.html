@@ -43,14 +43,19 @@
 
   <!-- CONTENIDO PRINCIPAL -->
   <div class="main-content">
+    <div class="page-content-wrapper">
       <div [ngSwitch]="selectedComponent">
         <app-dashboard *ngSwitchCase="'dashboard'"></app-dashboard>
         <app-administration *ngSwitchCase="'administration'"></app-administration>
+        <app-access-monitor *ngSwitchCase="'access-monitor'"></app-access-monitor>
         <app-category-plans *ngSwitchCase="'category-plans'"></app-category-plans>
         <app-classes-management *ngSwitchCase="'classes-management'"></app-classes-management>
         <app-client-management *ngSwitchCase="'client-management'"></app-client-management>
+        <app-membership-management *ngSwitchCase="'memberships-management'"></app-membership-management>
+        <app-enroll-client *ngSwitchCase="'enroll-client'"></app-enroll-client>
         <app-point-of-sale *ngSwitchCase="'point-of-sale'"></app-point-of-sale>
         <app-products *ngSwitchCase="'products'"></app-products>
       </div>
+    </div>
   </div>
 </div>

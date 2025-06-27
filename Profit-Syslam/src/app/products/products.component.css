@@ -5,7 +5,6 @@
 
 /* Re-uso de estilos para consistencia */
 :host {
-  --primary-color: #6366F1;
   --surface-ground: #f9fafb;
   --surface-card: #ffffff;
   --surface-border: #e5e7eb;

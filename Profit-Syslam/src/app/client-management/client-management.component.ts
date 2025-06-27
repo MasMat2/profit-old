@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ClientDataService } from '../services/client-data.service';
 
 // Reutilizamos modelos de datos que ya existen en otros componentes
 // En una app real, estarían en archivos compartidos
@@ -21,59 +22,46 @@ interface Plan {
 })
 export class ClientManagementComponent implements OnInit {
 
-  activeTab: 'list' | 'documents' | 'history' = 'list';
+  activeTab: 'details' | 'documents' | 'history' = 'details';
   clients: any[] = [];
-  isWizardOpen = false;
-  newClient: any = {};
-  wizardStep = 1;
+  filteredClients: any[] = [];
+  searchTerm: string = '';
+  
+  // Se eliminan las propiedades del wizard y del modal
+  selectedClient: any = null;
+  clientForDocuments: any = null;
 
-  constructor() { }
+  constructor(private clientDataService: ClientDataService) { }
 
   ngOnInit(): void {
-    // Datos de ejemplo para la lista de clientes
-    this.clients = [
-      { id: 'CF-1023', name: 'Juan Pérez García', plan: 'Plan Premium', startDate: '2023-01-15', status: 'Activo' },
-      { id: 'CF-1024', name: 'Maria López Hernández', plan: 'Plan Básico', startDate: '2023-03-22', status: 'Activo' },
-      { id: 'CF-1025', name: 'Carlos Sánchez M.', plan: 'Plan Premium', startDate: '2022-11-30', status: 'Inactivo' }
-    ];
-  }
-
-  openWizard(): void {
-    this.isWizardOpen = true;
-    this.wizardStep = 1;
-    this.newClient = {}; // Reiniciar el objeto del cliente
-  }
-
-  closeWizard(): void {
-    this.isWizardOpen = false;
-  }
-
-  nextStep(): void {
-    if (this.wizardStep < 4) {
-      this.wizardStep++;
-    }
-  }
-
-  previousStep(): void {
-    if (this.wizardStep > 1) {
-      this.wizardStep--;
-    }
-  }
-
-  // Lógica para el wizard que se había perdido
-  get progress(): number {
-    return (this.wizardStep - 1) * 33.33;
-  }
-
-  submitWizard(): void {
-    console.log('Cliente nuevo guardado:', this.newClient);
-    this.clients.push({
-        id: `CF-${Math.floor(Math.random() * 1000) + 1000}`,
-        name: `${this.newClient.firstName} ${this.newClient.lastName}`,
-        plan: this.newClient.plan,
-        startDate: new Date().toISOString().split('T')[0],
-        status: 'Activo'
+    this.clientDataService.clients$.subscribe(clients => {
+      this.clients = clients;
+      this.filterClients();
     });
-    this.closeWizard();
+    this.selectedClient = null;
   }
+
+  filterClients(): void {
+    if (this.searchTerm) {
+      this.filteredClients = this.clients.filter(client =>
+        client.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        client.plan.toLowerCase().includes(this.searchTerm.toLowerCase())
+      );
+    } else {
+      this.filteredClients = this.clients;
+    }
+  }
+
+  // Se añade esta función para poder agregar el cliente desde el padre
+  addClientToList(newClient: any) {
+    this.clients.unshift(newClient); // Añade el nuevo cliente al principio de la lista
+  }
+
+  viewClientContract(client: any): void {
+    this.clientForDocuments = client;
+    this.activeTab = 'documents';
+  }
+
+  // Se eliminan openWizard, closeWizard, nextStep, previousStep, submitWizard
+  // Se eliminan viewClient, closeViewModal
 } 

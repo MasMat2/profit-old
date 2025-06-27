@@ -4,7 +4,7 @@ interface Product {
   id: number;
   name: string;
   price: number;
-  imageUrl: string;
+  stock: number;
 }
 
 interface CartItem extends Product {
@@ -18,19 +18,22 @@ interface CartItem extends Product {
 })
 export class PointOfSaleComponent implements OnInit {
 
-  products: Product[] = [];
+  products: Product[] = [
+    { id: 1, name: 'Agua Mineral 600ml', price: 15.00, stock: 100 },
+    { id: 2, name: 'Barra de Proteína', price: 35.00, stock: 50 },
+    { id: 3, name: 'Bebida Energética', price: 45.00, stock: 40 },
+    { id: 4, name: 'Toalla Mediana', price: 150.00, stock: 20 },
+    { id: 5, name: 'Guantes de Entrenamiento', price: 250.00, stock: 15 },
+  ];
   cart: CartItem[] = [];
   
+  saleCompleted = false;
+  showTicketModal = false;
+  ticketData: any = null;
+
   constructor() { }
 
   ngOnInit(): void {
-    // Datos de ejemplo para productos
-    this.products = [
-      { id: 1, name: 'Agua Embotellada', price: 1.00, imageUrl: 'assets/water.png' },
-      { id: 2, name: 'Barra de Proteína', price: 2.50, imageUrl: 'assets/protein-bar.png' },
-      { id: 3, name: 'Bebida Energética', price: 3.00, imageUrl: 'assets/energy-drink.png' },
-      { id: 4, name: 'Toalla Pequeña', price: 5.00, imageUrl: 'assets/towel.png' },
-    ];
   }
 
   addToCart(product: Product): void {
@@ -42,13 +45,45 @@ export class PointOfSaleComponent implements OnInit {
     }
   }
 
-  getCartTotal(): number {
-    return this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+  get subtotal(): number {
+    return this.cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
   }
 
+  get tax(): number {
+    return this.subtotal * 0.16; // 16% de impuesto
+  }
+
+  get total(): number {
+    return this.subtotal + this.tax;
+  }
+  
   finalizeSale(): void {
-    // Lógica para finalizar la venta
-    alert(`Venta finalizada por un total de: ${this.getCartTotal().toFixed(2)}€`);
-    this.cart = []; // Vaciar carrito
+    if (this.cart.length === 0) return;
+
+    this.ticketData = {
+      items: this.cart.map(item => ({
+        quantity: item.quantity,
+        description: item.name,
+        price: item.price
+      })),
+      subtotal: this.subtotal,
+      tax: this.tax,
+      total: this.total,
+      paymentMethod: 'Efectivo'
+    };
+    
+    this.cart = [];
+    this.saleCompleted = true;
+  }
+
+  viewReceipt(): void {
+    this.showTicketModal = true;
+  }
+
+  startNewSale(): void {
+    this.cart = [];
+    this.saleCompleted = false;
+    this.showTicketModal = false;
+    this.ticketData = null;
   }
 } 

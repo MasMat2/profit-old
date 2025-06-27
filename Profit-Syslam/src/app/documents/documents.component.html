@@ -1,18 +1,18 @@
 <div class="docs-container">
   <div class="docs-header">
-    <h2 class="docs-title">Gestión de Documentos de Clientes</h2>
-    <p class="docs-subtitle">Busque un cliente para ver y administrar sus documentos.</p>
+    <h2 *ngIf="selectedClient" class="docs-title">Documentos de: {{ selectedClient.name }}</h2>
+    <p *ngIf="selectedClient" class="docs-subtitle">Administre los archivos y contratos asociados a este cliente.</p>
+
+    <h2 *ngIf="!selectedClient" class="docs-title">Gestión de Documentos</h2>
+    <p *ngIf="!selectedClient" class="docs-subtitle">Haga clic en el icono de contrato (<i class="fas fa-file-contract"></i>) de un cliente en la lista para ver sus documentos.</p>
   </div>
 
-  <div class="search-section">
-    <input type="text" class="search-input" placeholder="Buscar cliente por nombre o ID...">
-    <button class="search-button">
-      <i class="fas fa-search"></i> Buscar
-    </button>
+  <div class="search-section" *ngIf="selectedClient">
+    <!-- Funcionalidad de búsqueda y subida futura -->
   </div>
 
   <div class="documents-table">
-    <div class="table-header">
+    <div class="table-header" *ngIf="selectedClient && documents.length > 0">
       <div class="table-cell">Tipo de Documento</div>
       <div class="table-cell">Nombre del Archivo</div>
       <div class="table-cell">Fecha de Subida</div>
@@ -24,13 +24,15 @@
         <div class="table-cell" data-label="Nombre del Archivo">{{ doc.name }}</div>
         <div class="table-cell" data-label="Fecha de Subida">{{ doc.uploadDate }}</div>
         <div class="table-cell actions" data-label="Acciones">
-          <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
-          <button class="action-btn download-btn"><i class="fas fa-download"></i></button>
-          <button class="action-btn delete-btn"><i class="fas fa-trash-alt"></i></button>
+          <button class="action-btn view-btn" title="Ver Documento"><i class="fas fa-eye"></i></button>
+          <button class="action-btn download-btn" title="Descargar"><i class="fas fa-download"></i></button>
+          <button class="action-btn delete-btn" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
         </div>
       </div>
-       <div class="empty-state" *ngIf="!documents || documents.length === 0">
-        <p>Seleccione un cliente para ver sus documentos.</p>
+       <div class="empty-state" *ngIf="!selectedClient || documents.length === 0">
+        <i class="fas fa-folder-open empty-icon"></i>
+        <p *ngIf="!selectedClient">Por favor, seleccione un cliente desde la pestaña "Lista de Clientes" para ver sus archivos.</p>
+        <p *ngIf="selectedClient && documents.length === 0">Este cliente no tiene documentos registrados.</p>
       </div>
     </div>
   </div>
