@@ -14,9 +14,20 @@
                     El carrito está vacío
                 </div>
                 <div *ngFor="let item of cart" class="cart-item">
-                    <span class="item-qty">{{ item.quantity }}x</span>
-                    <span class="item-name">{{ item.name }}</span>
-                    <span class="item-price">{{ item.price * item.quantity | currency }}</span>
+                    <div class="item-info">
+                        <span class="item-name">{{ item.name }}</span>
+                        <div class="quantity-controls">
+                            <button (click)="decreaseQuantity(item.id)" class="quantity-btn">-</button>
+                            <span>{{ item.quantity }}</span>
+                            <button (click)="increaseQuantity(item.id)" class="quantity-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <span class="item-price">{{ item.price * item.quantity | currency }}</span>
+                        <button (click)="removeItem(item.id)" class="remove-btn">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="totals">
@@ -33,9 +44,14 @@
                     <span>{{ total | currency }}</span>
                 </div>
             </div>
-            <button class="finalize-button" (click)="finalizeSale()" [disabled]="cart.length === 0">
+            <div class="action-buttons">
+                <button class="cancel-button" (click)="startNewSale()" [disabled]="cart.length === 0">
+                    Cancelar
+                </button>
+                <button class="finalize-button" (click)="finalizeSale()" [disabled]="cart.length === 0">
                 Finalizar Venta
-            </button>
+                </button>
+            </div>
         </div>
 
         <ng-template #saleSuccess>

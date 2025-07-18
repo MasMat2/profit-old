@@ -5,6 +5,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgChartsModule } from 'ng2-charts';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatInputModule } from '@angular/material/input';
@@ -18,7 +20,6 @@ import { DashboardComponent } from './dashboard.component';
 import { AdministrationComponent } from './administration/administration.component';
 import { UserModalComponent } from './administration/user-modal.component';
 import { CategoryPlansComponent } from './category-plans/category-plans.component';
-import { ClassesManagementComponent } from './classes-management/classes-management.component';
 import { ClientManagementComponent } from './client-management/client-management.component';
 import { DocumentsComponent } from './documents/documents.component';
 import { ClientHistoryComponent } from './client-history/client-history.component';
@@ -29,6 +30,13 @@ import { TicketComponent } from './ticket/ticket.component';
 import { MembershipsComponent } from './memberships/memberships.component';
 import { MembershipManagementComponent } from './client-management/membership-management/membership-management.component';
 import { AccessMonitorComponent } from './access-monitor/access-monitor.component';
+import { UserCartComponent } from './user-cart/user-cart.component';
+import { ClientDocumentsComponent } from './client-management/client-documents/client-documents.component';
+import { LocalStorageDemoComponent } from './local-storage-demo/local-storage-demo.component';
+
+// Registrar el locale para español
+registerLocaleData(localeEs);
+import { ClassesComponent } from './classes/classes.component';
 
 const routes: Routes = [
   { path: 'memberships', component: MembershipsComponent },
@@ -44,7 +52,6 @@ const routes: Routes = [
     AdministrationComponent,
     UserModalComponent,
     CategoryPlansComponent,
-    ClassesManagementComponent,
     ClientManagementComponent,
     DocumentsComponent,
     ClientHistoryComponent,
@@ -54,7 +61,11 @@ const routes: Routes = [
     TicketComponent,
     MembershipsComponent,
     MembershipManagementComponent,
-    AccessMonitorComponent
+    AccessMonitorComponent,
+    UserCartComponent,
+    ClientDocumentsComponent,
+    ClassesComponent,
+    LocalStorageDemoComponent
   ],
   imports: [
     BrowserModule,
@@ -69,7 +80,7 @@ const routes: Routes = [
     HttpClientModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
-      useFactory: adapterFactory,
+      useFactory: adapterFactory
     })
   ],
   providers: [],

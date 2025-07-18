@@ -53,13 +53,15 @@ export class EnrollClientComponent implements OnInit {
   filteredPlans: Plan[] = [];
   selectedCategoryId: number | null = null;
   contractPreviewText: string = '';
+  private storageKey = 'enrollClientFormState';
 
   constructor(private clientDataService: ClientDataService) { }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
+    this.cargarEstadoFormulario();
   }
 
-  onCategoryChange(event: Event): void {
+  public onCategoryChange(event: Event): void {
     const selectElement = event.target as HTMLSelectElement;
     const categoryId = selectElement.value ? parseInt(selectElement.value, 10) : null;
     this.selectedCategoryId = categoryId;
@@ -70,17 +72,18 @@ export class EnrollClientComponent implements OnInit {
       this.filteredPlans = [];
     }
     this.newClient.planId = null; // Reseteamos la selección de plan
+    this.guardarEstadoFormulario();
   }
 
-  get selectedPlan(): Plan | undefined {
+  public get selectedPlan(): Plan | undefined {
     return this.allPlans.find(p => p.id === this.newClient.planId);
   }
 
-  get selectedPlanName(): string {
+  public get selectedPlanName(): string {
     return this.selectedPlan ? this.selectedPlan.name : 'No seleccionado';
   }
 
-  generateContractPreview(): void {
+  public generateContractPreview(): void {
     const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
     const clientName = `${this.newClient.firstName || ''} ${this.newClient.lastName || ''}`;
     const plan = this.allPlans.find(p => p.id === this.newClient.planId);
@@ -125,22 +128,51 @@ Firma del Cliente
 `;
   }
 
-  nextStep(): void {
+  public guardarEstadoFormulario(): void {
+    const state = {
+      newClient: this.newClient,
+      wizardStep: this.wizardStep,
+      selectedCategoryId: this.selectedCategoryId
+    };
+    localStorage.setItem(this.storageKey, JSON.stringify(state));
+  }
+
+  public cargarEstadoFormulario(): void {
+    const savedState = localStorage.getItem(this.storageKey);
+    if (savedState) {
+      const state = JSON.parse(savedState);
+      this.newClient = state.newClient;
+      this.wizardStep = state.wizardStep;
+      this.selectedCategoryId = state.selectedCategoryId;
+
+      if (this.selectedCategoryId) {
+        this.filteredPlans = this.allPlans.filter(p => p.categoryId === this.selectedCategoryId);
+      }
+    }
+  }
+
+  public limpiarEstadoFormulario(): void {
+    localStorage.removeItem(this.storageKey);
+  }
+
+  public nextStep(): void {
     if (this.wizardStep < this.steps.length) { 
       this.wizardStep++;
       if (this.wizardStep === this.steps.length) { 
         this.generateContractPreview();
       }
+      this.guardarEstadoFormulario();
     }
   }
 
-  previousStep(): void {
+  public previousStep(): void {
     if (this.wizardStep > 1) {
       this.wizardStep--;
+      this.guardarEstadoFormulario();
     }
   }
 
-  submitWizard(): void {
+  public submitWizard(): void {
     const newClientData = {
         id: `CF-${Math.floor(Math.random() * 1000) + 1000}`,
         name: `${this.newClient.firstName} ${this.newClient.lastName}`,
@@ -166,18 +198,19 @@ Firma del Cliente
     this.enrollmentComplete = true;
   }
 
-  generateTicket(): void {
+  public generateTicket(): void {
     this.showTicketModal = true;
   }
 
-  startNewEnrollment(): void {
+  public startNewEnrollment(): void {
     this.resetWizard();
     this.enrollmentComplete = false;
     this.showTicketModal = false;
     this.lastEnrolledClientData = null;
   }
   
-  resetWizard(): void {
+  public resetWizard(): void {
+
     this.newClient = {
       firstName: '',
       lastName: '',

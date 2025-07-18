@@ -1,0 +1,22 @@
+<div class="demo-container">
+  <h3>Demostración de Almacenamiento Local</h3>
+  
+  <div class="form-group">
+    <label for="dataInput">Dato a guardar:</label>
+    <input id="dataInput" type="text" [(ngModel)]="dataToSave" placeholder="Escribe algo aquí...">
+  </div>
+
+  <div class="button-group">
+    <button (click)="saveData()" class="btn btn-primary">Guardar Dato</button>
+    <button (click)="clearData()" class="btn btn-danger">Borrar Dato</button>
+  </div>
+
+  <div class="results" *ngIf="retrievedData">
+    <h4>Dato guardado actualmente:</h4>
+    <p class="data-display">{{ retrievedData }}</p>
+  </div>
+
+  <div class="results" *ngIf="!retrievedData">
+    <h4>No hay datos guardados.</h4>
+  </div>
+</div>

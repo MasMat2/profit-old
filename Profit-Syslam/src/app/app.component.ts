@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Renderer2, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 // Interfaces para definir la estructura del menú y evitar errores de tipado
@@ -24,11 +24,12 @@ interface MenuSection {
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   isLoggedIn = true; // Inicia como logueado para desarrollo
   selectedComponent: string = 'dashboard';
   activeMenu: string = 'dashboard';
   accordions: { [key: string]: boolean } = {};
+  isDarkMode = false;
 
   menuSections: MenuSection[] = [
     {
@@ -48,7 +49,7 @@ export class AppComponent {
           icon: 'fas fa-layer-group',
           children: [
             { id: 'category-plans', name: 'Categoría/Planes' },
-            { id: 'classes-management', name: 'Clases' }
+            { id: 'classes', name: 'Clases' }
           ]
         },
         { 
@@ -67,16 +68,34 @@ export class AppComponent {
       title: 'INVENTARIO Y VENTAS',
       items: [
         { id: 'products', name: 'Productos y Stock', icon: 'fas fa-box-open' },
-        { id: 'point-of-sale', name: 'Punto de Venta', icon: 'fas fa-cash-register' }
+        { id: 'point-of-sale', name: 'Punto de Venta', icon: 'fas fa-cash-register' },
+        { id: 'user-cart', name: 'Carrito de Usuario', icon: 'fas fa-shopping-cart' }
       ]
     }
   ];
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private renderer: Renderer2) {
     // Revisa si ya existe una sesión al cargar la app
     if (sessionStorage.getItem('isLoggedIn')) {
       this.isLoggedIn = true;
     }
+  }
+
+  ngOnInit(): void {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      this.isDarkMode = true;
+      this.renderer.setAttribute(document.body, 'data-theme', 'dark');
+    } else {
+      this.renderer.setAttribute(document.body, 'data-theme', 'light');
+    }
+  }
+
+  toggleTheme(): void {
+    this.isDarkMode = !this.isDarkMode;
+    const theme = this.isDarkMode ? 'dark' : 'light';
+    this.renderer.setAttribute(document.body, 'data-theme', theme);
+    localStorage.setItem('theme', theme);
   }
 
   onLoginSuccess() {

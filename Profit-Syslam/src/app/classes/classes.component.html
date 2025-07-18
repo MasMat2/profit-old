@@ -1,0 +1,76 @@
+<div class="page-container">
+  <!-- Columna del Formulario -->
+  <div class="form-column">
+    <div class="header">
+      <h2 class="title">Crear Nueva Clase</h2>
+      <p class="subtitle">Completa los datos para agendar una nueva clase.</p>
+    </div>
+    <form class="class-form">
+      <div class="form-group">
+        <label for="className">Nombre de la Clase</label>
+        <input type="text" id="className" name="className" placeholder="Ej: Yoga Avanzado">
+      </div>
+      <div class="form-group">
+        <label for="instructor">Instructor</label>
+        <input type="text" id="instructor" name="instructor" placeholder="Ej: Ana Pérez">
+      </div>
+      <div class="form-group">
+        <label for="startTime">Fecha y Hora de Inicio</label>
+        <input type="datetime-local" id="startTime" name="startTime">
+      </div>
+      <div class="form-group">
+        <label for="endTime">Fecha y Hora de Fin</label>
+        <input type="datetime-local" id="endTime" name="endTime">
+      </div>
+      <div class="form-group">
+        <label for="cost">Costo ($)</label>
+        <input type="number" id="cost" name="cost" placeholder="Ej: 150">
+      </div>
+      <button type="submit" class="btn btn-primary">Agendar Clase</button>
+    </form>
+  </div>
+
+  <!-- Columna del Calendario -->
+  <div class="calendar-column">
+    <div class="calendar-header">
+      <div class="header-left">
+        <button class="btn btn-icon" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="btn btn-icon" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <h3 class="calendar-title">{{ viewDate | calendarDate:(view + 'ViewTitle'):'es' }}</h3>
+      </div>
+      <div class="header-right">
+        <div class="btn-group">
+          <button class="btn" [class.active]="view === CalendarView.Month" (click)="setView(CalendarView.Month)">Mes</button>
+          <button class="btn" [class.active]="view === CalendarView.Week" (click)="setView(CalendarView.Week)">Semana</button>
+          <button class="btn" [class.active]="view === CalendarView.Day" (click)="setView(CalendarView.Day)">Día</button>
+        </div>
+      </div>
+    </div>
+
+    <div [ngSwitch]="view">
+      <mwl-calendar-month-view
+        *ngSwitchCase="CalendarView.Month"
+        [viewDate]="viewDate"
+        [events]="events"
+        [locale]="'es'"
+        (dayClicked)="dayClicked($event.day)">
+      </mwl-calendar-month-view>
+      <mwl-calendar-week-view
+        *ngSwitchCase="CalendarView.Week"
+        [viewDate]="viewDate"
+        [events]="events"
+        [locale]="'es'">
+      </mwl-calendar-week-view>
+      <mwl-calendar-day-view
+        *ngSwitchCase="CalendarView.Day"
+        [viewDate]="viewDate"
+        [events]="events"
+        [locale]="'es'">
+      </mwl-calendar-day-view>
+    </div>
+  </div>
+</div>

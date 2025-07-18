@@ -62,7 +62,55 @@
 .cart-item {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
+    align-items: center; /* Centra verticalmente los elementos */
+    padding: 0.8rem 0.5rem;
+    border-bottom: 1px solid var(--surface-c);
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.quantity-btn {
+    background-color: var(--surface-c);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.quantity-btn:hover {
+    background-color: var(--surface-d);
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--text-color-secondary);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.5rem;
+}
+
+.remove-btn:hover {
+    color: #EF4444; /* Rojo al pasar el ratón */
 }
 
 .totals {
@@ -143,6 +191,36 @@
 .cart-footer { padding: 1.5rem; border-top: 1px solid var(--surface-border); }
 .total-section { display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; }
 .finalize-button:disabled { background-color: var(--surface-d); cursor: not-allowed; }
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto; /* Empuja los botones al fondo */
+}
+
+.cancel-button, .finalize-button {
+  flex-grow: 1; /* Ambos botones ocupan el mismo espacio */
+  padding: 0.8rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-button {
+  background-color: var(--surface-c);
+  color: var(--text-color-secondary);
+}
+
+.cancel-button:hover {
+  background-color: var(--surface-d);
+}
+
+.finalize-button {
+  background-color: var(--primary-color);
+  color: var(--primary-color-text);
+}
 
 .success-container {
     display: flex;

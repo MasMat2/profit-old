@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-administration',
   templateUrl: './administration.component.html',
   styleUrls: ['./administration.component.css']
 })
-export class AdministrationComponent {
+export class AdministrationComponent implements OnInit {
   activeSection: string = 'empresa'; // 'empresa', 'roles', 'permisos', 'sucursales', 'sistema'
   isModalOpen = false;
   editingUser: any = null;
@@ -85,12 +85,44 @@ export class AdministrationComponent {
     }
   };
 
-  constructor() {
-    // Al iniciar, cargamos los permisos por defecto para cada usuario (simulación)
+  constructor() {}
+
+  public ngOnInit(): void {
     this.loadDefaultPermissions();
+    this.cargarInformacionNegocio();
+    this.cargarUsuarios();
+    this.cargarConfiguracionSistema();
   }
 
-  selectSection(section: string) {
+  public guardarInformacionNegocio() {
+    localStorage.setItem('businessInfo', JSON.stringify(this.businessInfo));
+    // Opcional: mostrar una notificación sutil de que se guardó.
+    console.log('Información del negocio guardada en localStorage.');
+  }
+
+  public cargarInformacionNegocio() {
+    const data = localStorage.getItem('businessInfo');
+    if (data) {
+      this.businessInfo = JSON.parse(data);
+      console.log('Información del negocio cargada desde localStorage.');
+    }
+  }
+
+  public cargarUsuarios() {
+    const data = localStorage.getItem('userData');
+    if (data) {
+      this.userData = JSON.parse(data);
+    }
+  }
+
+  public cargarConfiguracionSistema() {
+    const data = localStorage.getItem('systemSettings');
+    if (data) {
+      this.systemSettings = JSON.parse(data);
+    }
+  }
+
+  public selectSection(section: string) {
     this.activeSection = section;
     if (section !== 'permisos') {
       this.selectedUserForPermissions = null; // Deseleccionamos al usuario si salimos de la pestaña de permisos
@@ -98,7 +130,7 @@ export class AdministrationComponent {
   }
 
   // --- Lógica de Permisos ---
-  loadDefaultPermissions() {
+  public loadDefaultPermissions() {
     this.userData.forEach(user => {
       this.userPermissions[user.id] = {};
       this.permissionModules.forEach(module => {
@@ -117,18 +149,18 @@ export class AdministrationComponent {
     });
   }
 
-  editUserPermissions(user: any) {
+  public editUserPermissions(user: any) {
     this.selectedUserForPermissions = user;
     this.activeSection = 'permisos';
   }
 
-  hasPermission(moduleName: string, permission: string): boolean {
+  public hasPermission(moduleName: string, permission: string): boolean {
     if (!this.selectedUserForPermissions) return false;
     const userId = this.selectedUserForPermissions.id;
     return this.userPermissions[userId]?.[moduleName]?.includes(permission) || false;
   }
 
-  togglePermission(moduleName: string, permission: string) {
+  public togglePermission(moduleName: string, permission: string) {
     if (!this.selectedUserForPermissions) return;
     const userId = this.selectedUserForPermissions.id;
     const userModulePermissions = this.userPermissions[userId][moduleName];
@@ -141,7 +173,7 @@ export class AdministrationComponent {
     }
   }
 
-  savePermissions() {
+  public savePermissions() {
     if (!this.selectedUserForPermissions) {
       alert('No hay un usuario seleccionado.');
       return;
@@ -152,27 +184,28 @@ export class AdministrationComponent {
     this.selectedUserForPermissions = null; // Opcional: deseleccionar después de guardar
   }
 
-  saveSystemSettings() {
+  public saveSystemSettings() {
+    localStorage.setItem('systemSettings', JSON.stringify(this.systemSettings));
     console.log('Guardando configuración del sistema:', this.systemSettings);
     alert('Configuración del sistema guardada con éxito.');
   }
 
-  clearCache() {
+  public clearCache() {
     alert('Caché del sistema limpiada (simulación).');
   }
 
   // --- Lógica del Modal de Usuario ---
-  openModal(user: any = null) {
+  public openModal(user: any = null) {
     this.editingUser = user ? { ...user } : { id: 0, usuario: '', nombre: '', puesto: '', email: '', telefono: '', pc: '', permisos: '' };
     this.isModalOpen = true;
   }
 
-  closeModal() {
+  public closeModal() {
     this.isModalOpen = false;
     this.editingUser = null;
   }
 
-  saveUser(user: any) {
+  public saveUser(user: any) {
     if (this.editingUser.id === 0) { // New user
       this.editingUser.id = this.getNewId();
       this.userData.push(this.editingUser);
@@ -182,11 +215,11 @@ export class AdministrationComponent {
         this.userData[index] = this.editingUser;
       }
     }
-    // No es necesario llamar a filterUsers, el getter se encarga.
+    localStorage.setItem('userData', JSON.stringify(this.userData));
     this.closeModal();
   }
 
-  getNewId(): number {
+  public getNewId(): number {
     return this.userData.length > 0 ? Math.max(...this.userData.map(u => u.id)) + 1 : 1;
   }
 } 

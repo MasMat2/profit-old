@@ -7,7 +7,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ProductsComponent implements OnInit {
 
-  activeTab: string = 'products'; // Pestaña activa por defecto
+  activeTab: string = 'categories'; // Pestaña activa por defecto
 
   // Datos de ejemplo
   products: any[] = [];

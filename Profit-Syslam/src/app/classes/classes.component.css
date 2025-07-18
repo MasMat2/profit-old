@@ -1,0 +1,114 @@
+/* --- Contenedor Principal --- */
+.page-container {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem;
+  height: calc(100vh - 100px); /* Ajustar altura para que no se desborde */
+}
+
+/* --- Columna del Formulario --- */
+.form-column {
+  flex: 0 0 350px; /* Ancho fijo para el formulario */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--background-color-light);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow-y: auto; /* Permitir scroll si el contenido es largo */
+}
+
+.header .title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color-primary);
+  margin: 0;
+}
+
+.header .subtitle {
+  font-size: 0.9rem;
+  color: var(--text-color-secondary);
+  margin-top: 0.25rem;
+}
+
+.class-form .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.class-form label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-color-secondary);
+}
+
+.class-form input {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--background-color);
+  color: var(--text-color-primary);
+  font-size: 1rem;
+}
+
+.class-form input::placeholder {
+  color: var(--text-color-placeholder);
+}
+
+/* --- Columna del Calendario --- */
+.calendar-column {
+  flex: 1; /* Ocupa el resto del espacio */
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.calendar-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color-primary);
+  margin: 0;
+}
+
+.btn-group .btn {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-color-secondary);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-group .btn.active {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+/* Estilos para que el calendario ocupe el espacio disponible */
+:host {
+  height: 100%;
+  display: flex;
+}
+
+.calendar-column div[ngSwitch] {
+  flex: 1;
+}
+
+mwl-calendar-month-view, mwl-calendar-week-view, mwl-calendar-day-view {
+  height: 100% !important; /* Forzar la altura */
+}

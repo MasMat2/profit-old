@@ -24,23 +24,40 @@
                         <div class="form-grid">
                             <div class="form-field">
                                 <label for="firstName">Nombre(s)</label>
-                                <input id="firstName" type="text" [(ngModel)]="newClient.firstName" placeholder="Ej. Juan">
+                                <input id="firstName" type="text" [(ngModel)]="newClient.firstName" (ngModelChange)="guardarEstadoFormulario()" placeholder="Ej. Juan">
                             </div>
                             <div class="form-field">
                                 <label for="lastName">Apellidos</label>
-                                <input id="lastName" type="text" [(ngModel)]="newClient.lastName" placeholder="Ej. Pérez García">
+                                <input id="lastName" type="text" [(ngModel)]="newClient.lastName" (ngModelChange)="guardarEstadoFormulario()" placeholder="Ej. Pérez García">
                             </div>
                             <div class="form-field">
                                 <label for="email">Email</label>
-                                <input id="email" type="email" [(ngModel)]="newClient.email" placeholder="juan.perez@correo.com">
+                                <input id="email" type="email" [(ngModel)]="newClient.email" (ngModelChange)="guardarEstadoFormulario()" placeholder="juan.perez@correo.com">
                             </div>
                             <div class="form-field">
                                 <label for="phone">Teléfono</label>
-                                <input id="phone" type="tel" [(ngModel)]="newClient.phone" placeholder="Ej. 55 1234 5678">
+                                <input id="phone" type="tel" [(ngModel)]="newClient.phone" (ngModelChange)="guardarEstadoFormulario()" placeholder="Ej. 55 1234 5678">
                             </div>
                             <div class="form-field">
                                 <label for="dob">Fecha de Nacimiento</label>
-                                <input id="dob" type="date" [(ngModel)]="newClient.dob">
+                                <input id="dob" type="date" [(ngModel)]="newClient.dob" (ngModelChange)="guardarEstadoFormulario()">
+                            </div>
+                            <div class="form-field">
+                                <label for="emergencyContactName">Nombre del Contacto de Emergencia</label>
+                                <input id="emergencyContactName" type="text" [(ngModel)]="newClient.emergencyContactName" (ngModelChange)="guardarEstadoFormulario()" placeholder="Ej. Maria García">
+                            </div>
+                            <div class="form-field">
+                                <label for="address">Dirección</label>
+                                <input id="address" type="text" [(ngModel)]="newClient.address" (ngModelChange)="guardarEstadoFormulario()" placeholder="Ej. Av. Siempre Viva 742">
+                            </div>
+                            <div class="form-field">
+                                <label for="gender">Género</label>
+                                <input type="radio" id="gender-male" name="gender" value="Masculino" [(ngModel)]="newClient.gender" (ngModelChange)="guardarEstadoFormulario()">
+                                <input type="radio" id="gender-female" name="gender" value="Femenino" [(ngModel)]="newClient.gender" (ngModelChange)="guardarEstadoFormulario()">
+                            </div>
+                            <div class="form-field">
+                                <label for="emergencyContactPhone">Teléfono del Contacto de Emergencia</label>
+                                <input id="emergencyContactPhone" type="tel" [(ngModel)]="newClient.emergencyContactPhone" (ngModelChange)="guardarEstadoFormulario()" placeholder="Ej. 55 8765 4321">
                             </div>
                         </div>
                     </div>
@@ -61,7 +78,7 @@
                         </div>
                         <div class="form-field">
                             <label for="plan">Plan</label>
-                            <select id="plan" [(ngModel)]="newClient.planId" [disabled]="!selectedCategoryId">
+                            <select id="plan" [(ngModel)]="newClient.planId" (ngModelChange)="guardarEstadoFormulario()" [disabled]="!selectedCategoryId">
                                 <option [ngValue]="null" disabled>-- Elige un plan --</option>
                                 <option *ngFor="let plan of filteredPlans" [value]="plan.id">
                                     {{ plan.name }} ({{ plan.price | currency }})
@@ -77,7 +94,7 @@
                     <div class="wizard-form">
                         <div class="form-field">
                             <label for="medicalNotes">Notas médicas relevantes</label>
-                            <textarea id="medicalNotes" rows="4" [(ngModel)]="newClient.medicalNotes" placeholder="Alergias, condiciones previas, etc."></textarea>
+                            <textarea id="medicalNotes" rows="4" [(ngModel)]="newClient.medicalNotes" (ngModelChange)="guardarEstadoFormulario()" placeholder="Alergias, condiciones previas, etc."></textarea>
                         </div>
                     </div>
                 </div>
@@ -93,7 +110,7 @@
                     <div class="form-grid">
                         <div class="form-field">
                             <label for="paymentMethod">Método de Pago</label>
-                            <select id="paymentMethod" [(ngModel)]="newClient.paymentDetails.method">
+                            <select id="paymentMethod" [(ngModel)]="newClient.paymentDetails.method" (ngModelChange)="guardarEstadoFormulario()">
                                 <option [ngValue]="null" disabled>-- Elige un método --</option>
                                 <option value="Efectivo">Efectivo</option>
                                 <option value="Tarjeta">Tarjeta de Crédito/Débito</option>
@@ -102,7 +119,7 @@
                         </div>
                         <div class="form-field" *ngIf="newClient.paymentDetails.method === 'Tarjeta' || newClient.paymentDetails.method === 'Transferencia'">
                             <label for="paymentReference">Referencia</label>
-                            <input id="paymentReference" type="text" [(ngModel)]="newClient.paymentDetails.reference" placeholder="Ej. Últimos 4 dígitos, ID de transacción...">
+                            <input id="paymentReference" type="text" [(ngModel)]="newClient.paymentDetails.reference" (ngModelChange)="guardarEstadoFormulario()" placeholder="Ej. Últimos 4 dígitos, ID de transacción...">
                         </div>
                     </div>
                 </div>

@@ -4,11 +4,11 @@
 
 <!-- Navegación por Pestañas -->
 <div class="tab-nav">
-  <button class="tab-button" [class.active]="activeTab === 'products'" (click)="activeTab = 'products'">
-    <i class="fas fa-box-open"></i> Productos
-  </button>
   <button class="tab-button" [class.active]="activeTab === 'categories'" (click)="activeTab = 'categories'">
     <i class="fas fa-tags"></i> Categorías
+  </button>
+  <button class="tab-button" [class.active]="activeTab === 'products'" (click)="activeTab = 'products'">
+    <i class="fas fa-box-open"></i> Productos
   </button>
   <!-- Próximamente:
   <button class="tab-button" [class.active]="activeTab === 'inventory'" (click)="activeTab = 'inventory'">

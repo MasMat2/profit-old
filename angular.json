@@ -113,7 +113,6 @@
               "Profit-Syslam/src/assets"
             ],
             "styles": [
-              "node_modules/angular-calendar/css/angular-calendar.css",
               "Profit-Syslam/src/styles.css"
             ],
             "scripts": []

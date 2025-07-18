@@ -36,6 +36,26 @@ export class PointOfSaleComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  increaseQuantity(productId: number): void {
+    const item = this.cart.find(p => p.id === productId);
+    if (item) {
+      item.quantity++;
+    }
+  }
+
+  decreaseQuantity(productId: number): void {
+    const item = this.cart.find(p => p.id === productId);
+    if (item && item.quantity > 1) {
+      item.quantity--;
+    } else if (item && item.quantity === 1) {
+      this.removeItem(productId);
+    }
+  }
+
+  removeItem(productId: number): void {
+    this.cart = this.cart.filter(p => p.id !== productId);
+  }
+
   addToCart(product: Product): void {
     const existingItem = this.cart.find(item => item.id === product.id);
     if (existingItem) {

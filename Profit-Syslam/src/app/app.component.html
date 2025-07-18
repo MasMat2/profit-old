@@ -34,7 +34,11 @@
       </div>
     </nav>
 
-    <div class="sidebar-footer">
+        <div class="sidebar-footer">
+      <a class="nav-item theme-switcher" (click)="toggleTheme()" title="Cambiar tema">
+        <i class="fas" [ngClass]="isDarkMode ? 'fa-sun' : 'fa-moon'"></i>
+        <span>{{ isDarkMode ? 'Modo Claro' : 'Modo Oscuro' }}</span>
+      </a>
       <a class="nav-item logout-btn" (click)="logout()">
         <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
       </a>
@@ -49,12 +53,13 @@
         <app-administration *ngSwitchCase="'administration'"></app-administration>
         <app-access-monitor *ngSwitchCase="'access-monitor'"></app-access-monitor>
         <app-category-plans *ngSwitchCase="'category-plans'"></app-category-plans>
-        <app-classes-management *ngSwitchCase="'classes-management'"></app-classes-management>
         <app-client-management *ngSwitchCase="'client-management'"></app-client-management>
         <app-membership-management *ngSwitchCase="'memberships-management'"></app-membership-management>
         <app-enroll-client *ngSwitchCase="'enroll-client'"></app-enroll-client>
         <app-point-of-sale *ngSwitchCase="'point-of-sale'"></app-point-of-sale>
         <app-products *ngSwitchCase="'products'"></app-products>
+        <app-user-cart *ngSwitchCase="'user-cart'"></app-user-cart>
+        <app-classes *ngSwitchCase="'classes'"></app-classes>
       </div>
     </div>
   </div>

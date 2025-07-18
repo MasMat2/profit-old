@@ -138,6 +138,26 @@
   font-weight: 600;
 }
 
+/* Pie de la barra lateral */
+.sidebar-footer {
+  margin-top: auto; /* Empuja el pie de página hacia abajo */
+  padding-top: 1rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.theme-switcher span {
+  display: inline-block;
+  width: 80px; /* Ancho fijo para evitar que el texto se mueva */
+}
+
+.logout-btn:hover {
+  color: #EF4444; /* Rojo para indicar una acción destructiva */
+}
+
+.logout-btn:hover i {
+  color: #EF4444;
+}
+
 /* ================== Sidebar ================== */
 .sidebar {
   width: 280px;

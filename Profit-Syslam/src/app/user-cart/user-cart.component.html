@@ -1,0 +1,272 @@
+<div class="user-cart-container">
+  <div class="header">
+    <h1 class="title">Carrito Usuario</h1>
+    <p class="subtitle">Gestiona productos fiados para clientes activos</p>
+  </div>
+
+  <!-- Mensaje de éxito -->
+  <div class="success-message" *ngIf="showSuccessMessage">
+    <i class="fas fa-check-circle"></i>
+    <span>{{ successMessage }}</span>
+    <button *ngIf="ticketData" class="view-receipt-btn" (click)="viewReceipt()">
+      <i class="fas fa-receipt"></i> Ver Recibo
+    </button>
+  </div>
+
+  <!-- Navegación por Pestañas -->
+  <div class="tab-nav">
+    <button class="tab-button" [class.active]="activeTab === 'add-to-cart'" (click)="activeTab = 'add-to-cart'">
+      <i class="fas fa-plus-circle"></i> Agregar a Carrito
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'view-carts'" (click)="activeTab = 'view-carts'">
+      <i class="fas fa-shopping-cart"></i> Ver Carritos ({{ userCarts.length }})
+    </button>
+  </div>
+
+  <!-- Contenido de las Pestañas -->
+  <div class="content-area">
+    
+    <!-- Pestaña: Agregar a Carrito -->
+    <div *ngIf="activeTab === 'add-to-cart'" class="add-to-cart-tab">
+      
+      <!-- Indicador de Pasos -->
+      <div class="steps-indicator">
+        <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1" (click)="goToStep(1)">
+          <div class="step-circle">
+            <i *ngIf="currentStep > 1" class="fas fa-check"></i>
+            <span *ngIf="currentStep <= 1">1</span>
+          </div>
+          <span class="step-label">Seleccionar Cliente</span>
+        </div>
+        
+        <div class="step-line" [class.completed]="currentStep > 1"></div>
+        
+        <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2" [class.disabled]="!selectedUserId" (click)="goToStep(2)">
+          <div class="step-circle">
+            <i *ngIf="currentStep > 2" class="fas fa-check"></i>
+            <span *ngIf="currentStep <= 2">2</span>
+          </div>
+          <span class="step-label">Agregar Productos</span>
+        </div>
+        
+        <div class="step-line" [class.completed]="currentStep > 2"></div>
+        
+        <div class="step" [class.active]="currentStep >= 3" [class.disabled]="!selectedUserId || tempCart.length === 0" (click)="goToStep(3)">
+          <div class="step-circle">
+            <span>3</span>
+          </div>
+          <span class="step-label">Confirmar</span>
+        </div>
+      </div>
+
+      <!-- Botón de reiniciar -->
+      <div class="flow-controls" *ngIf="selectedUserId || tempCart.length > 0">
+        <button class="reset-btn" (click)="resetFlow()" title="Reiniciar proceso">
+          <i class="fas fa-redo"></i> Reiniciar
+        </button>
+      </div>
+
+      <div class="add-layout">
+        
+        <!-- Selección de Cliente -->
+        <div class="client-selection card">
+          <h3>1. Seleccionar Cliente</h3>
+          
+          <!-- Filtro de búsqueda -->
+          <div class="search-container">
+            <div class="search-input-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input 
+                type="text" 
+                class="search-input" 
+                placeholder="Buscar cliente por nombre o ID..."
+                [(ngModel)]="clientSearchTerm"
+                (input)="filterClients()"
+              >
+              <button 
+                *ngIf="clientSearchTerm" 
+                class="clear-search-btn" 
+                (click)="clearSearch()"
+                title="Limpiar búsqueda"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="search-results-info" *ngIf="clientSearchTerm">
+              <span>{{ filteredClients.length }} de {{ activeClients.length }} clientes</span>
+            </div>
+          </div>
+
+          <div class="clients-grid">
+            <div *ngFor="let client of filteredClients" 
+                 class="client-card" 
+                 [class.selected]="selectedUserId === client.id"
+                 (click)="selectUser(client.id)">
+              <i class="fas fa-user"></i>
+              <span class="client-name">{{ client.name }}</span>
+              <span class="client-id">{{ client.id }}</span>
+            </div>
+          </div>
+
+          <!-- Estado cuando no hay resultados -->
+          <div *ngIf="filteredClients.length === 0 && clientSearchTerm" class="no-results">
+            <i class="fas fa-search"></i>
+            <p>No se encontraron clientes que coincidan con "{{ clientSearchTerm }}"</p>
+            <button class="clear-search-btn-alt" (click)="clearSearch()">
+              <i class="fas fa-times"></i> Limpiar búsqueda
+            </button>
+          </div>
+        </div>
+
+        <!-- Selección de Productos -->
+        <div class="products-section card" *ngIf="selectedUserId">
+          <h3>2. Agregar Productos para {{ getSelectedUserName() }}</h3>
+          <div class="products-grid">
+            <div *ngFor="let product of products" class="product-card" (click)="addProductToTempCart(product)">
+              <div class="product-name">{{ product.name }}</div>
+              <div class="product-price">{{ product.price | currency }}</div>
+              <div class="add-indicator">
+                <i class="fas fa-plus"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrito Temporal -->
+        <div class="temp-cart card" *ngIf="selectedUserId && tempCart.length > 0">
+          <h3>3. Productos Seleccionados</h3>
+          <div class="temp-cart-items">
+            <div *ngFor="let item of tempCart" class="temp-cart-item">
+              <div class="item-info">
+                <span class="item-name">{{ item.name }}</span>
+                <span class="item-price">{{ item.price | currency }}</span>
+              </div>
+              <div class="item-controls">
+                <button class="quantity-btn" (click)="decreaseQuantity(item)">-</button>
+                <span class="item-qty">{{ item.quantity }}</span>
+                <button class="quantity-btn" (click)="increaseQuantity(item)">+</button>
+                <button class="remove-btn" (click)="removeFromTempCart(item)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+              <span class="item-total">{{ item.price * item.quantity | currency }}</span>
+            </div>
+          </div>
+          
+          <div class="temp-cart-footer">
+            <div class="temp-cart-total">
+              <strong>Total: {{ tempCartTotal | currency }}</strong>
+            </div>
+            <button class="add-to-cart-btn" (click)="addToUserCart()">
+              <i class="fas fa-shopping-cart"></i> Agregar a Carrito de Usuario
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pestaña: Ver Carritos -->
+    <div *ngIf="activeTab === 'view-carts'" class="view-carts-tab">
+      <div *ngIf="userCarts.length === 0" class="empty-state">
+        <i class="fas fa-shopping-cart"></i>
+        <h3>No hay carritos activos</h3>
+        <p>Agrega productos a los carritos de los clientes usando la pestaña "Agregar a Carrito"</p>
+      </div>
+
+      <div class="carts-grid" *ngIf="userCarts.length > 0">
+        <div *ngFor="let cart of userCarts; let cartIndex = index" class="cart-card">
+          <div class="cart-header">
+            <h3>{{ cart.userName }}</h3>
+            <div class="cart-meta">
+              <span class="cart-total">{{ cart.total | currency }}</span>
+              <span class="cart-date">{{ cart.lastUpdated | date:'short' }}</span>
+            </div>
+          </div>
+          
+          <div class="cart-items">
+            <div *ngFor="let item of cart.items; let itemIndex = index" class="cart-item">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-quantity">{{ item.quantity }}x</span>
+              <span class="item-price">{{ item.price * item.quantity | currency }}</span>
+              <button class="remove-item-btn" (click)="removeItemFromUserCart(cartIndex, itemIndex)" title="Eliminar">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="cart-actions">
+            <button class="process-btn" (click)="processUserCart(cart)">
+              <i class="fas fa-cash-register"></i> Procesar Venta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal de Pago -->
+<div class="modal-overlay" *ngIf="showPaymentModal" (click)="cancelPayment()">
+  <div class="modal-content payment-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Procesar Venta - {{ processingCart?.userName }}</h3>
+      <button class="close-button" (click)="cancelPayment()">&times;</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="sale-summary-modal">
+        <h4>Resumen de Venta</h4>
+        <div class="items-list">
+          <div *ngFor="let item of processingCart?.items" class="item-row">
+            <span>{{ item.quantity }}x {{ item.name }}</span>
+            <span>{{ item.price * item.quantity | currency }}</span>
+          </div>
+        </div>
+        <div class="total-row">
+          <strong>Total: {{ processingCart?.total | currency }}</strong>
+        </div>
+      </div>
+      
+      <div class="payment-method-section">
+        <h4>Método de Pago</h4>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" value="Efectivo" [(ngModel)]="selectedPaymentMethod">
+            <span class="radio-custom"></span>
+            <i class="fas fa-money-bill-wave"></i>
+            Efectivo
+          </label>
+          <label class="payment-option">
+            <input type="radio" value="Tarjeta" [(ngModel)]="selectedPaymentMethod">
+            <span class="radio-custom"></span>
+            <i class="fas fa-credit-card"></i>
+            Tarjeta
+          </label>
+          <label class="payment-option">
+            <input type="radio" value="Transferencia" [(ngModel)]="selectedPaymentMethod">
+            <span class="radio-custom"></span>
+            <i class="fas fa-university"></i>
+            Transferencia
+          </label>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button class="cancel-btn" (click)="cancelPayment()">Cancelar</button>
+      <button class="confirm-btn" (click)="confirmPayment()">
+        <i class="fas fa-check"></i> Confirmar Pago
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Ticket (reutilizando el componente existente) -->
+<div class="modal-overlay" *ngIf="showTicketModal" (click)="closeTicketModal()">
+  <div class="modal-content ticket-modal-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closeTicketModal()">&times;</button>
+    <app-ticket [data]="ticketData" [showPrintButton]="true"></app-ticket>
+  </div>
+</div> 

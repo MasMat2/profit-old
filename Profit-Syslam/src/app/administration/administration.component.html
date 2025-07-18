@@ -22,23 +22,23 @@
           <div class="info-fields-grid">
             <div class="form-field full-width">
               <label for="businessName">Nombre del Negocio</label>
-              <input id="businessName" type="text" [(ngModel)]="businessInfo.name">
+              <input id="businessName" type="text" [(ngModel)]="businessInfo.name" (ngModelChange)="guardarInformacionNegocio()">
             </div>
             <div class="form-field">
               <label for="businessAddress">Dirección</label>
-              <input id="businessAddress" type="text" [(ngModel)]="businessInfo.address">
+              <input id="businessAddress" type="text" [(ngModel)]="businessInfo.address" (ngModelChange)="guardarInformacionNegocio()">
             </div>
             <div class="form-field">
               <label for="businessNeighborhood">Colonia</label>
-              <input id="businessNeighborhood" type="text" [(ngModel)]="businessInfo.neighborhood">
+              <input id="businessNeighborhood" type="text" [(ngModel)]="businessInfo.neighborhood" (ngModelChange)="guardarInformacionNegocio()">
             </div>
             <div class="form-field full-width">
               <label for="businessPhone">Teléfono</label>
-              <input id="businessPhone" type="text" [(ngModel)]="businessInfo.phone">
+              <input id="businessPhone" type="text" [(ngModel)]="businessInfo.phone" (ngModelChange)="guardarInformacionNegocio()">
             </div>
             <div class="form-field">
                 <label for="businessCityState">Ciudad, Estado</label>
-                <input id="businessCityState" type="text" [(ngModel)]="businessInfo.cityState">
+                <input id="businessCityState" type="text" [(ngModel)]="businessInfo.cityState" (ngModelChange)="guardarInformacionNegocio()">
             </div>
           </div>
         </div>
