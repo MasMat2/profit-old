@@ -42,3 +42,14 @@ input:checked + .slider:before {
 }
 .slider.round { border-radius: 34px; }
 .slider.round:before { border-radius: 50%; }
+
+
+input:disabled + .slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #e0e0e0;
+}
+
+input:disabled:checked + .slider {
+  background-color: #b0b0b0;
+}

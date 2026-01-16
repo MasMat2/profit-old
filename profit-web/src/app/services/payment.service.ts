@@ -10,12 +10,17 @@ export interface Payment {
   periodo_inicio?: Date;
   periodo_fin?: Date;
   cantidad?: number;
-  pago_metodo?: string;
+  metodos_pago?: MetodoPago;
 }
 
 export interface MetodoPago {
   id?: number;
   metodo?: string;
+}
+
+export interface PaymentInfo {
+  membership_id: number;
+  method: number;
 }
 
 @Injectable({
@@ -34,4 +39,8 @@ export class PaymentService {
     return this.http.get<MetodoPago[]>(this.dataUrl + 'consultarMetodosPago');
   }
 
+  public guardarPago(paymentInfo: PaymentInfo): Observable<void> {
+    return this.http.post<void>(this.dataUrl + 'guardarPago', paymentInfo);
+  }
+  
 }
