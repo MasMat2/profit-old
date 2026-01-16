@@ -5,6 +5,7 @@ import { EnrollClientComponent } from "../enroll-client/enroll-client.component"
 import { AccessClientComponent } from "../access-client/access-client.component";
 import { ClientManagementComponent } from "../client-management/client-management.component";
 import { AdministrationComponent } from "../administration/administration.component";
+import { StatisticsComponent } from "../statistics/statistics.component";
 
 export const MAIN_LAYOUT_ROUTES: Route[] = [
     {
@@ -30,6 +31,10 @@ export const MAIN_LAYOUT_ROUTES: Route[] = [
             {
                 path: 'administracion',
                 component: AdministrationComponent,
+            },
+            {
+                path: 'estadisticas',
+                component: StatisticsComponent,
             },
         ]
     },
