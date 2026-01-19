@@ -13,6 +13,7 @@ export interface Client {
   address?: string;
   plan_id?: number | null;
   medical_notes?: string;
+  planes_clientes?: ClientPlan;
 }
 
 export interface ClientPlan {
@@ -27,6 +28,11 @@ export interface ClientPlan {
 export interface EnrollmentRequest {
   client: Client;
   plans: ClientPlan[];
+}
+
+export interface GenderStatistic {
+  gender: string;
+  count: number;
 }
 
 @Injectable({
@@ -65,5 +71,9 @@ export class ClientService {
 
   public updateCliente(client: Client): Observable<Client> {
     return this.http.put<Client>(this.dataUrl + 'update', client);
+  }
+
+  public getGenderStatistics(): Observable<GenderStatistic[]> {
+    return this.http.get<GenderStatistic[]>(this.dataUrl + 'gender-statistics');
   }
 }

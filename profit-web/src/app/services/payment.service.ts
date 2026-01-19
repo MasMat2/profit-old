@@ -23,6 +23,29 @@ export interface PaymentInfo {
   method: number;
 }
 
+export interface RevenueByMethod {
+  method: string;
+  total: number;
+  count: number;
+}
+
+export interface RevenueByMonth {
+  month: string;
+  total: number;
+  count: number;
+}
+
+export interface RevenueStatistics {
+  totalRevenue: number;
+  totalPayments: number;
+  byPaymentMethod: RevenueByMethod[];
+  byMonth: RevenueByMonth[];
+  dateRange: {
+    start: string | null;
+    end: string | null;
+  };
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -41,6 +64,13 @@ export class PaymentService {
 
   public guardarPago(paymentInfo: PaymentInfo): Observable<void> {
     return this.http.post<void>(this.dataUrl + 'guardarPago', paymentInfo);
+  }
+
+  public getRevenueStatistics(startDate?: string, endDate?: string): Observable<RevenueStatistics> {
+    const params: any = {};
+    if (startDate) params.startDate = startDate;
+    if (endDate) params.endDate = endDate;
+    return this.http.get<RevenueStatistics>(this.dataUrl + 'revenue-statistics', { params });
   }
   
 }

@@ -1,0 +1,275 @@
+<div class="statistics-container">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1>Estadísticas</h1>
+        <p class="subtitle">Panel de análisis y métricas</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-add-stat" (click)="showStatSelector = !showStatSelector">
+          <i class="fas fa-plus"></i>
+          Agregar Estadística
+        </button>
+      </div>
+    </div>
+
+    <!-- Stat Selector Dropdown -->
+    <div class="stat-selector" *ngIf="showStatSelector && getAvailableStats().length > 0">
+      <div class="selector-header">
+        <h3>Seleccionar Estadística</h3>
+        <button class="close-btn" (click)="showStatSelector = false">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="stat-options">
+        <div 
+          *ngFor="let stat of getAvailableStats()" 
+          class="stat-option"
+          (click)="addStatistic(stat.type)">
+          <div class="option-icon">
+            <i class="fas {{ stat.icon }}"></i>
+          </div>
+          <div class="option-info">
+            <h4>{{ stat.title }}</h4>
+            <p>{{ stat.description }}</p>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state-container" *ngIf="activeCards.length === 0">
+    <div class="empty-icon">
+      <i class="fas fa-chart-bar"></i>
+    </div>
+    <h3>No hay estadísticas seleccionadas</h3>
+    <p>Agrega estadísticas para comenzar a analizar tus datos</p>
+    <button class="btn-primary" (click)="showStatSelector = true">
+      <i class="fas fa-plus"></i>
+      Agregar Primera Estadística
+    </button>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <div *ngFor="let card of activeCards" class="stat-card" [class.collapsed]="!card.expanded">
+      
+      <!-- Card Header -->
+      <div class="card-header" (click)="toggleExpanded(card.id)">
+        <div class="header-left">
+          <i class="fas {{ card.icon }} card-icon"></i>
+          <div>
+            <h2>{{ card.title }}</h2>
+            <span class="card-subtitle" *ngIf="card.expanded && !card.loading && card.data">
+              <ng-container [ngSwitch]="card.type">
+                <span *ngSwitchCase="'gender'">Total: {{ card.data.totalClients }} clientes</span>
+                <span *ngSwitchDefault>Datos disponibles</span>
+              </ng-container>
+            </span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button 
+            class="icon-btn remove-btn" 
+            (click)="removeStatistic(card.id); $event.stopPropagation()"
+            title="Eliminar">
+            <i class="fas fa-trash"></i>
+          </button>
+          <button class="icon-btn expand-btn" title="Expandir/Contraer">
+            <i class="fas" [class.fa-chevron-up]="card.expanded" [class.fa-chevron-down]="!card.expanded"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body" *ngIf="card.expanded">
+        
+        <!-- Loading State -->
+        <div *ngIf="card.loading" class="loading-state">
+          <div class="spinner"></div>
+          <p>Cargando datos...</p>
+        </div>
+
+        <!-- Error State -->
+        <div *ngIf="!card.loading && card.data?.error" class="error-state">
+          <i class="fas fa-exclamation-circle"></i>
+          <p>{{ card.data.error }}</p>
+        </div>
+
+        <!-- Content by Type -->
+        <div *ngIf="!card.loading && !card.data?.error">
+          
+          <!-- Gender Statistics -->
+          <ng-container *ngIf="card.type === 'gender' && card.data?.stats">
+            <div class="chart-container">
+              <!-- Bar Chart -->
+              <div class="bar-chart">
+                <div *ngFor="let stat of card.data.stats" class="bar-item">
+                  <div class="bar-label">
+                    <span class="label-name">{{ stat.gender }}</span>
+                    <span class="label-count">{{ stat.count }}</span>
+                  </div>
+                  <div class="bar-wrapper">
+                    <div 
+                      class="bar-fill" 
+                      [style.width.%]="getPercentage(stat.count, card.data.totalClients)"
+                      [style.background-color]="getGenderColor(stat.gender)">
+                    </div>
+                  </div>
+                  <div class="percentage">
+                    {{ getPercentage(stat.count, card.data.totalClients) | number:'1.1-1' }}%
+                  </div>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="legend-section">
+                <h3>Resumen</h3>
+                <div class="legend">
+                  <div *ngFor="let stat of card.data.stats" class="legend-item">
+                    <span 
+                      class="legend-color" 
+                      [style.background-color]="getGenderColor(stat.gender)">
+                    </span>
+                    <span class="legend-text">
+                      {{ stat.gender }}: {{ stat.count }} 
+                      ({{ getPercentage(stat.count, card.data.totalClients) | number:'1.1-1' }}%)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- Revenue Statistics -->
+          <ng-container *ngIf="card.type === 'revenue' && card.data?.totalRevenue !== undefined">
+            <div class="revenue-container">
+              
+              <!-- Date Range Selector -->
+              <div class="date-range-selector">
+                <div class="date-inputs">
+                  <div class="date-input-group">
+                    <label>Fecha Inicio</label>
+                    <input 
+                      type="date" 
+                      [(ngModel)]="card.data.selectedStartDate"
+                      class="date-input">
+                  </div>
+                  <div class="date-input-group">
+                    <label>Fecha Fin</label>
+                    <input 
+                      type="date" 
+                      [(ngModel)]="card.data.selectedEndDate"
+                      class="date-input">
+                  </div>
+                  <button 
+                    class="btn-apply-filter"
+                    (click)="onRevenueDateChange(card, card.data.selectedStartDate, card.data.selectedEndDate)">
+                    <i class="fas fa-filter"></i>
+                    Filtrar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Summary Cards -->
+              <div class="summary-cards">
+                <div class="summary-card total-revenue">
+                  <div class="summary-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                  </div>
+                  <div class="summary-info">
+                    <span class="summary-label">Ingreso Total</span>
+                    <span class="summary-value">{{ formatCurrency(card.data.totalRevenue) }}</span>
+                  </div>
+                </div>
+                <div class="summary-card total-payments">
+                  <div class="summary-icon">
+                    <i class="fas fa-receipt"></i>
+                  </div>
+                  <div class="summary-info">
+                    <span class="summary-label">Total de Pagos</span>
+                    <span class="summary-value">{{ card.data.totalPayments }}</span>
+                  </div>
+                </div>
+                <div class="summary-card avg-payment">
+                  <div class="summary-icon">
+                    <i class="fas fa-chart-bar"></i>
+                  </div>
+                  <div class="summary-info">
+                    <span class="summary-label">Promedio por Pago</span>
+                    <span class="summary-value">
+                      {{ formatCurrency(card.data.totalPayments > 0 ? card.data.totalRevenue / card.data.totalPayments : 0) }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Revenue by Month Chart -->
+              <div class="chart-section" *ngIf="card.data.byMonth && card.data.byMonth.length > 0">
+                <h3>Ingresos por Mes</h3>
+                <div class="month-chart">
+                  <div *ngFor="let monthData of card.data.byMonth" class="month-item">
+                    <div class="month-label">
+                      <span class="month-name">{{ formatMonth(monthData.month) }}</span>
+                      <span class="month-count">{{ monthData.count }} pagos</span>
+                    </div>
+                    <div class="month-bar-wrapper">
+                      <div 
+                        class="month-bar-fill" 
+                        [style.width.%]="(monthData.total / card.data.totalRevenue) * 100">
+                      </div>
+                    </div>
+                    <div class="month-amount">
+                      {{ formatCurrency(monthData.total) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Revenue by Payment Method -->
+              <div class="chart-section" *ngIf="card.data.byPaymentMethod && card.data.byPaymentMethod.length > 0">
+                <h3>Ingresos por Método de Pago</h3>
+                <div class="payment-method-chart">
+                  <div *ngFor="let methodData of card.data.byPaymentMethod" class="method-item">
+                    <div class="method-label">
+                      <span class="method-name">{{ methodData.method }}</span>
+                      <span class="method-count">{{ methodData.count }} pagos</span>
+                    </div>
+                    <div class="method-bar-wrapper">
+                      <div 
+                        class="method-bar-fill" 
+                        [style.width.%]="(methodData.total / card.data.totalRevenue) * 100"
+                        [style.background-color]="getPaymentMethodColor(methodData.method)">
+                      </div>
+                    </div>
+                    <div class="method-amount">
+                      {{ formatCurrency(methodData.total) }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty State -->
+              <div class="empty-revenue-state" *ngIf="card.data.totalPayments === 0">
+                <i class="fas fa-inbox"></i>
+                <p>No hay pagos registrados en el período seleccionado</p>
+              </div>
+
+            </div>
+          </ng-container>
+
+          <!-- Placeholder for other statistics -->
+          <ng-container *ngIf="card.data?.message">
+            <div class="placeholder-state">
+              <i class="fas fa-info-circle"></i>
+              <p>{{ card.data.message }}</p>
+            </div>
+          </ng-container>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

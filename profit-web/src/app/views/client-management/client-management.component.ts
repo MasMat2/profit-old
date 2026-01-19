@@ -32,6 +32,7 @@ export class ClientManagementComponent implements OnInit {
   async filterClients(): Promise<void> {
     this.clients = await firstValueFrom(this.clientService.obtenerClientes());
     this.filteredClients = this.clients;
+    console.log(this.clients[0]);
   }
 
   viewClientContract(): void {

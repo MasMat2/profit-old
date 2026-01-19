@@ -51,7 +51,21 @@ export class ClientController {
 
   @Get('api/cliente/obtener-clientes')
   obtenerClientes() {
-    return this.prismaService.clients.findMany();
+    return this.prismaService.clients.findMany({
+      include: {
+        planes_clientes: {
+          where: {
+            plan_id: 3
+          },
+          select: {
+            fecha_inicio: true
+          }
+        }
+      },
+      orderBy: {
+        id: 'desc'
+      }
+    });
   }
 
   @Put('api/cliente/update')
@@ -65,6 +79,24 @@ export class ClientController {
     });
 
     return updatedClient;
+  }
+
+  @Get('api/cliente/gender-statistics')
+  async getGenderStatistics() {
+    const clients = await this.prismaService.clients.findMany({
+      select: { gender: true }
+    });
+
+    const genderCounts = clients.reduce((acc, client) => {
+      const gender = client.gender || 'No especificado';
+      acc[gender] = (acc[gender] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    return Object.entries(genderCounts).map(([gender, count]) => ({
+      gender,
+      count
+    }));
   }
  
   

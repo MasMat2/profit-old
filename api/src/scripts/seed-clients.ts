@@ -7,12 +7,30 @@ const prisma = new PrismaClient();
 const API_BASE_URL = 'http://localhost:3000';
 
 // Dummy data generators
-const firstNames = [
-  'Juan', 'María', 'Carlos', 'Ana', 'Luis', 'Patricia', 'José', 'Laura',
-  'Miguel', 'Carmen', 'Francisco', 'Isabel', 'Antonio', 'Elena', 'Manuel',
-  'Rosa', 'Pedro', 'Sofía', 'Javier', 'Lucía', 'Diego', 'Marta', 'Alejandro',
-  'Cristina', 'Fernando', 'Paula', 'Roberto', 'Andrea', 'Sergio', 'Gabriela'
+// const firstNames = [
+//   'Juan', 'María', 'Carlos', 'Ana', 'Luis', 'Patricia', 'José', 'Laura',
+//   'Miguel', 'Carmen', 'Francisco', 'Isabel', 'Antonio', 'Elena', 'Manuel',
+//   'Rosa', 'Pedro', 'Sofía', 'Javier', 'Lucía', 'Diego', 'Marta', 'Alejandro',
+//   'Cristina', 'Fernando', 'Paula', 'Roberto', 'Andrea', 'Sergio', 'Gabriela'
+// ];
+
+const maleNames = [
+  'Juan Carlos', 'Luis Miguel', 'José Antonio', 'Carlos Alberto', 
+  'Miguel Ángel', 'Francisco Javier', 'Pedro Luis', 'Antonio Manuel',
+  'Diego Alejandro', 'Javier Eduardo', 'Fernando José', 'Roberto Carlos',
+  'Sergio Daniel', 'Alejandro David', 'Manuel Enrique', 'Ricardo Andrés',
+  'Eduardo Rafael', 'Daniel Arturo', 'Jorge Luis', 'Raúl Ernesto'
 ];
+
+const femaleNames = [
+  'María Elena', 'Ana Patricia', 'Laura Isabel', 'Carmen Rosa',
+  'Patricia Andrea', 'Isabel Cristina', 'Rosa María', 'Sofía Victoria',
+  'Lucía Fernanda', 'Marta Gabriela', 'Cristina Alejandra', 'Paula Beatriz',
+  'Andrea Valentina', 'Gabriela Monserrat', 'Elena Guadalupe', 'Carolina Sofía',
+  'Daniela Paola', 'Mariana Isabel', 'Adriana Leticia', 'Fernanda Esther'
+];
+
+const firstNames = [...maleNames, ...femaleNames];
 
 const lastNames = [
   'García', 'Rodríguez', 'Martínez', 'López', 'González', 'Pérez', 'Sánchez',
@@ -94,7 +112,8 @@ async function seedClients(count: number = 30) {
 
   const startDate = new Date();
   startDate.setMonth(startDate.getMonth() - 6); // 6 months ago
-  const endDate = new Date();
+  const endDate = new Date(startDate);
+  endDate.setDate(endDate.getDate() + 10); 
 
   let successCount = 0;
   let errorCount = 0;
@@ -102,7 +121,7 @@ async function seedClients(count: number = 30) {
   for (let i = 0; i < count; i++) {
     console.log(`\nClient ${i + 1} of ${count}`);
     const firstName = getRandomElement(firstNames);
-    const lastName = getRandomElement(lastNames);
+    const lastName = getRandomElement(lastNames) + ' ' + getRandomElement(lastNames);
     const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${i}@example.com`;
     
     // Random DOB between 18 and 65 years old
@@ -119,8 +138,8 @@ async function seedClients(count: number = 30) {
     const inscriptionPlan = plans.find(p => p.name.toLowerCase().includes('inscripcion'));
     
     // Always add the inscription plan first
-    if (inscriptionPlan) {
       const inscriptionStartDate = getRandomDate(startDate, endDate);
+    if (inscriptionPlan) {
       selectedPlans.push({
         plan_id: inscriptionPlan.id,
         fecha_inicio: inscriptionStartDate
@@ -128,24 +147,21 @@ async function seedClients(count: number = 30) {
       usedPlanIds.add(inscriptionPlan.id);
     }
 
-    // Add 0-2 additional random plans
-    const numAdditionalPlans = Math.floor(Math.random() * 3); // 0, 1, or 2
-    for (let j = 0; j < numAdditionalPlans; j++) {
-      let plan;
-      do {
-        plan = getRandomElement(plans);
-      } while (usedPlanIds.has(plan.id));
-      
-      usedPlanIds.add(plan.id);
-      
-      // Random start date for this plan (within last 6 months)
-      const planStartDate = getRandomDate(startDate, endDate);
-      
-      selectedPlans.push({
+     // Add exactly 1 plan that doesn't include "inscripcion"
+    const nonInscriptionPlans = plans.filter(p =>
+        !p.name.toLowerCase().includes('inscripcion')
+    );
+
+    let plan: typeof plans[0];
+    plan = getRandomElement(nonInscriptionPlans);
+    
+    // Random start date for this plan (within last 6 months)
+    const planStartDate = getRandomDate(new Date(inscriptionStartDate), endDate);
+    
+    selectedPlans.push({
         plan_id: plan.id,
         fecha_inicio: planStartDate
-      });
-    }
+    });
 
     const clientData = {
       client: {

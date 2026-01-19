@@ -98,7 +98,9 @@ export class ClientDetailComponent implements OnInit
           console.log(new Date(lastPayment.periodo_inicio ?? new Date()), new Date());
 
           // if (lastPayment.pago_fecha && lastPayment.periodo_inicio && new Date(lastPayment.periodo_inicio) > new Date()) {
-          if (lastPayment.pago_fecha || (lastPayment.periodo_inicio && new Date(lastPayment.periodo_inicio) > new Date())) {
+          if(new Date(membership.fecha_fin) < new Date() && membership.plans.id != 3) {
+            membership.status = 'Inactivo';
+          } else if (lastPayment.pago_fecha || (lastPayment.periodo_inicio && new Date(lastPayment.periodo_inicio) > new Date())) {
             membership.status = 'Activo';
           } else {
             membership.status = 'Expirado';
