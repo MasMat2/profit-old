@@ -1,0 +1,41 @@
+<!-- Gender Statistics -->
+<ng-container *ngIf="card.type === 'gender' && card.data?.stats">
+  <div class="chart-container">
+    <!-- Bar Chart -->
+    <div class="bar-chart">
+      <div *ngFor="let stat of card.data.stats" class="bar-item">
+        <div class="bar-label">
+          <span class="label-name">{{ stat.gender }}</span>
+          <span class="label-count">{{ stat.count }}</span>
+        </div>
+        <div class="bar-wrapper">
+          <div 
+            class="bar-fill" 
+            [style.width.%]="getPercentage(stat.count, card.data.totalClients)"
+            [style.background-color]="getGenderColor(stat.gender)">
+          </div>
+        </div>
+        <div class="percentage">
+          {{ getPercentage(stat.count, card.data.totalClients) | number:'1.1-1' }}%
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend-section">
+      <h3>Resumen</h3>
+      <div class="legend">
+        <div *ngFor="let stat of card.data.stats" class="legend-item">
+          <span 
+            class="legend-color" 
+            [style.background-color]="getGenderColor(stat.gender)">
+          </span>
+          <span class="legend-text">
+            {{ stat.gender }}: {{ stat.count }} 
+            ({{ getPercentage(stat.count, card.data.totalClients) | number:'1.1-1' }}%)
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>

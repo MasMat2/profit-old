@@ -37,7 +37,7 @@ export class PaymentsService {
         const fecha_fin = new Date(fechaInicio);
         if (plan.monthly_payment) {
             // add 31 days
-            fecha_fin.setMonth(fecha_fin.getMonth() + 1);
+            fecha_fin.setDate(fecha_fin.getDate() + 31);
         } else {
             fecha_fin.setDate(fecha_fin.getDate() + plan.duration);
         }

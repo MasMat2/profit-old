@@ -1,0 +1,121 @@
+<div class="statistics-container">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h1>Estadísticas</h1>
+        <p class="subtitle">Panel de análisis y métricas</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-add-stat" (click)="showStatSelector = !showStatSelector">
+          <i class="fas fa-plus"></i>
+          Agregar Estadística
+        </button>
+      </div>
+    </div>
+
+    <!-- Stat Selector Dropdown -->
+    <div class="stat-selector" *ngIf="showStatSelector && getAvailableStats().length > 0">
+      <div class="selector-header">
+        <h3>Seleccionar Estadística</h3>
+        <button class="close-btn" (click)="showStatSelector = false">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="stat-options">
+        <div 
+          *ngFor="let stat of getAvailableStats()" 
+          class="stat-option"
+          (click)="addStatistic(stat.type)">
+          <div class="option-icon">
+            <i class="fas {{ stat.icon }}"></i>
+          </div>
+          <div class="option-info">
+            <h4>{{ stat.title }}</h4>
+            <p>{{ stat.description }}</p>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state-container" *ngIf="activeCards.length === 0">
+    <div class="empty-icon">
+      <i class="fas fa-chart-bar"></i>
+    </div>
+    <h3>No hay estadísticas seleccionadas</h3>
+    <p>Agrega estadísticas para comenzar a analizar tus datos</p>
+    <button class="btn-primary" (click)="showStatSelector = true">
+      <i class="fas fa-plus"></i>
+      Agregar Primera Estadística
+    </button>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <div *ngFor="let card of activeCards" class="stat-card" [class.collapsed]="!card.expanded">
+      
+      <!-- Card Header -->
+      <div class="card-header" (click)="toggleExpanded(card.id)">
+        <div class="header-left">
+          <i class="fas {{ card.icon }} card-icon"></i>
+          <div>
+            <h2>{{ card.title }}</h2>
+            <span class="card-subtitle" *ngIf="card.expanded && !card.loading && card.data">
+              <ng-container [ngSwitch]="card.type">
+                <span *ngSwitchCase="'gender'">Total: {{ card.data.totalClients }} clientes</span>
+                <span *ngSwitchDefault>Datos disponibles</span>
+              </ng-container>
+            </span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button 
+            class="icon-btn remove-btn" 
+            (click)="removeStatistic(card.id); $event.stopPropagation()"
+            title="Eliminar">
+            <i class="fas fa-trash"></i>
+          </button>
+          <button class="icon-btn expand-btn" title="Expandir/Contraer">
+            <i class="fas" [class.fa-chevron-up]="card.expanded" [class.fa-chevron-down]="!card.expanded"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body" *ngIf="card.expanded">
+        
+        <!-- Loading State -->
+        <div *ngIf="card.loading" class="loading-state">
+          <div class="spinner"></div>
+          <p>Cargando datos...</p>
+        </div>
+
+        <!-- TODO: Error State -->
+        <!-- <div *ngIf="!card.loading && card.data?.error" class="error-state">
+          <i class="fas fa-exclamation-circle"></i>
+          <p>{{ card.data.error }}</p>
+        </div> -->
+
+        <!-- Content by Type -->
+        <div *ngIf="!card.loading">
+          
+          <!-- Gender Statistics -->
+          <app-gender-statistics *ngIf="card.type === 'gender'"></app-gender-statistics>
+
+          <!-- Revenue Statistics -->
+
+          <!-- Placeholder for other statistics -->
+          <ng-container *ngIf="card.data?.message">
+            <div class="placeholder-state">
+              <i class="fas fa-info-circle"></i>
+              <p>{{ card.data.message }}</p>
+            </div>
+          </ng-container>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

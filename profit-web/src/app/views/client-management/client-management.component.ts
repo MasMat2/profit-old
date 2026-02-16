@@ -19,7 +19,6 @@ export class ClientManagementComponent implements OnInit {
   selectedClientEmail: string = '';
 
   activeTab: 'details' | 'documents' | 'history' = 'details';
-  clients: any[] = [];
   filteredClients: any[] = [];
   searchTerm: string = '';
   
@@ -30,8 +29,7 @@ export class ClientManagementComponent implements OnInit {
   }
 
   async filterClients(): Promise<void> {
-    this.clients = await firstValueFrom(this.clientService.obtenerClientes());
-    this.filteredClients = this.clients;
+    this.filteredClients = await firstValueFrom(this.clientService.obtenerClientes());
   }
 
   viewClientContract(): void {
