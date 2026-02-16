@@ -5,10 +5,11 @@ import { ClientService } from '../../services/client.service';
 import { firstValueFrom } from 'rxjs';
 import { SharedModalComponent } from '../shared/shared-modal/shared-modal.component';
 import { ClientDetailComponent } from './client-detail/client-detail.component';
+import { SendMessageModalComponent } from '../../components/send-message-modal/send-message-modal.component';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, SharedModalComponent, ClientDetailComponent],
+  imports: [CommonModule, FormsModule, SharedModalComponent, ClientDetailComponent, SendMessageModalComponent],
   selector: 'app-client-management',
   templateUrl: './client-management.component.html',
   styleUrls: ['./client-management.component.css']
@@ -17,6 +18,10 @@ export class ClientManagementComponent implements OnInit {
 
   isModalOpen = false;
   selectedClientEmail: string = '';
+  
+  // Messaging
+  showMessageModal = false;
+  selectedClientForMessage: any = null;
 
   activeTab: 'details' | 'documents' | 'history' = 'details';
   clients: any[] = [];
@@ -47,6 +52,22 @@ export class ClientManagementComponent implements OnInit {
   public closeModal() {
     this.isModalOpen = false;
     this.filterClients();
+  }
+
+  // --- Messaging Methods ---
+  openMessageModal(client: any) {
+    this.selectedClientForMessage = client;
+    this.showMessageModal = true;
+  }
+
+  closeMessageModal() {
+    this.showMessageModal = false;
+    this.selectedClientForMessage = null;
+  }
+
+  onMessageSent() {
+    console.log('Message sent successfully');
+    // Could show a toast notification here
   }
 
 

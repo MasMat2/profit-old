@@ -1,0 +1,160 @@
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Enviar Mensaje</h2>
+      <button class="close-btn" (click)="closeModal()">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Client Info -->
+      <div class="client-info">
+        <i class="fas fa-user"></i>
+        <span><strong>Cliente:</strong> {{ clientName }}</span>
+      </div>
+
+      <!-- Message Type Selection -->
+      <div class="form-group">
+        <label>Tipo de Mensaje</label>
+        <div class="button-group">
+          <button 
+            type="button"
+            class="btn-type"
+            [class.active]="messageType === 'whatsapp'"
+            (click)="messageType = 'whatsapp'; onMessageTypeChange()"
+            [disabled]="!clientPhone">
+            <i class="fab fa-whatsapp"></i>
+            WhatsApp
+          </button>
+          <button 
+            type="button"
+            class="btn-type"
+            [class.active]="messageType === 'email'"
+            (click)="messageType = 'email'; onMessageTypeChange()"
+            [disabled]="!clientEmail">
+            <i class="fas fa-envelope"></i>
+            Email
+          </button>
+        </div>
+        <div *ngIf="getErrorMessage()" class="error-hint">
+          <i class="fas fa-exclamation-circle"></i>
+          {{ getErrorMessage() }}
+        </div>
+      </div>
+
+      <!-- Message Mode Selection -->
+      <div class="form-group">
+        <label>Modo de Mensaje</label>
+        <div class="button-group">
+          <button 
+            type="button"
+            class="btn-mode"
+            [class.active]="messageMode === 'custom'"
+            (click)="messageMode = 'custom'; onTemplateModeChange()">
+            <i class="fas fa-edit"></i>
+            Personalizado
+          </button>
+          <button 
+            type="button"
+            class="btn-mode"
+            [class.active]="messageMode === 'template'"
+            (click)="messageMode = 'template'; onTemplateModeChange()">
+            <i class="fas fa-file-alt"></i>
+            Plantilla
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Message Mode -->
+      <div *ngIf="messageMode === 'custom'" class="custom-mode">
+        <div *ngIf="messageType === 'email'" class="form-group">
+          <label for="emailSubject">Asunto</label>
+          <input 
+            type="text"
+            id="emailSubject"
+            [(ngModel)]="emailSubject"
+            placeholder="Asunto del email"
+            class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="customMessage">Mensaje</label>
+          <textarea 
+            id="customMessage"
+            [(ngModel)]="customMessage"
+            rows="6"
+            placeholder="Escribe tu mensaje aquí..."
+            class="form-control"></textarea>
+          <div class="char-count">{{ customMessage.length }} caracteres</div>
+        </div>
+      </div>
+
+      <!-- Template Mode -->
+      <div *ngIf="messageMode === 'template'" class="template-mode">
+        <div class="form-group">
+          <label for="templateSelect">Seleccionar Plantilla</label>
+          <select 
+            id="templateSelect"
+            [(ngModel)]="selectedTemplateId"
+            (change)="onTemplateChange()"
+            class="form-control">
+            <option [value]="undefined">-- Selecciona una plantilla --</option>
+            <option *ngFor="let template of templates" [value]="template.id">
+              {{ template.nombre }} ({{ template.categoria }})
+            </option>
+          </select>
+        </div>
+
+        <!-- Template Variables -->
+        <div *ngIf="selectedTemplate && getTemplateVariables().length > 0" class="variables-section">
+          <label>Variables de la Plantilla</label>
+          <div *ngFor="let varName of getTemplateVariables()" class="form-group">
+            <label [for]="'var_' + varName">{{ varName }}</label>
+            <input 
+              type="text"
+              [id]="'var_' + varName"
+              [(ngModel)]="templateVariables[varName]"
+              [placeholder]="varName"
+              class="form-control form-control-sm">
+          </div>
+        </div>
+
+        <!-- Template Preview -->
+        <div *ngIf="selectedTemplate" class="message-preview">
+          <label>Vista Previa</label>
+          <div class="preview-box">
+            <div *ngIf="messageType === 'email' && emailSubject" class="preview-subject">
+              <strong>Asunto:</strong> {{ emailSubject }}
+            </div>
+            <div class="preview-message">{{ getPreviewMessage() }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="error" class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i>
+        {{ error }}
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="success" class="alert alert-success">
+        <i class="fas fa-check-circle"></i>
+        Mensaje enviado exitosamente
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModal()" [disabled]="loading">
+        Cancelar
+      </button>
+      <button 
+        class="btn-primary" 
+        (click)="sendMessage()"
+        [disabled]="!canSend() || loading">
+        <i *ngIf="!loading" class="fas" [class.fa-whatsapp]="messageType === 'whatsapp'" [class.fa-envelope]="messageType === 'email'"></i>
+        <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+        {{ loading ? 'Enviando...' : 'Enviar Mensaje' }}
+      </button>
+    </div>
+  </div>
+</div>

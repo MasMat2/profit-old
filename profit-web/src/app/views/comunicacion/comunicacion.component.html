@@ -1,0 +1,334 @@
+<div class="comunicacion-container">
+  <!-- Header -->
+  <div class="header">
+    <h1 class="title">Comunicación</h1>
+    <button class="btn-primary btn-bulk-message" (click)="openBulkMessageModal()">
+      <i class="fas fa-users"></i>
+      Mensaje Masivo
+    </button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button 
+      class="tab-button"
+      [class.active]="activeTab === 'messages'"
+      (click)="switchTab('messages')">
+      <i class="fas fa-comments"></i>
+      Mensajes
+    </button>
+    <button 
+      class="tab-button"
+      [class.active]="activeTab === 'campaigns'"
+      (click)="switchTab('campaigns')">
+      <i class="fas fa-bullhorn"></i>
+      Campañas
+    </button>
+    <button 
+      class="tab-button"
+      [class.active]="activeTab === 'stats'"
+      (click)="switchTab('stats')">
+      <i class="fas fa-chart-bar"></i>
+      Estadísticas
+    </button>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="tab-content">
+    
+    <!-- ==================== MESSAGES TAB ==================== -->
+    <div *ngIf="activeTab === 'messages'" class="messages-section">
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Tipo:</label>
+          <select [(ngModel)]="messageTypeFilter" (change)="onMessageTypeFilterChange()" class="filter-select">
+            <option value="all">Todos</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="email">Email</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Estado:</label>
+          <select [(ngModel)]="messageStatusFilter" (change)="onMessageStatusFilterChange()" class="filter-select">
+            <option value="all">Todos</option>
+            <option value="pending">Pendiente</option>
+            <option value="sent">Enviado</option>
+            <option value="delivered">Entregado</option>
+            <option value="failed">Fallido</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Messages Table -->
+      <div class="table-container">
+        <table class="data-table" *ngIf="!messagesLoading && getFilteredMessages().length > 0">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Cliente</th>
+              <th>Destinatario</th>
+              <th>Mensaje</th>
+              <th>Estado</th>
+              <th>Enviado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let message of getFilteredMessages()">
+              <td>
+                <i [class]="getMessageIcon(message.tipo)" 
+                   [class.text-whatsapp]="message.tipo === 'whatsapp'"
+                   [class.text-email]="message.tipo === 'email'"></i>
+                {{ message.tipo === 'whatsapp' ? 'WhatsApp' : 'Email' }}
+              </td>
+              <td>{{ message.client_name || 'N/A' }}</td>
+              <td>{{ message.destinatario }}</td>
+              <td>
+                <div class="message-preview">
+                  <div *ngIf="message.asunto" class="message-subject">{{ message.asunto }}</div>
+                  <div class="message-text">{{ truncateMessage(message.mensaje) }}</div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" [class]="getMessageStatusClass(message.estado)">
+                  {{ getMessageStatusText(message.estado) }}
+                </span>
+              </td>
+              <td>{{ formatDate(message.sent_at) }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Loading State -->
+        <div *ngIf="messagesLoading" class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Cargando mensajes...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!messagesLoading && getFilteredMessages().length === 0" class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <p>No hay mensajes para mostrar</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" *ngIf="!messagesLoading && messages.length > 0">
+        <button class="btn-secondary" (click)="prevMessagesPage()" [disabled]="messagesPage === 0">
+          <i class="fas fa-chevron-left"></i>
+          Anterior
+        </button>
+        <span class="page-info">Página {{ messagesPage + 1 }}</span>
+        <button class="btn-secondary" (click)="nextMessagesPage()" [disabled]="messages.length < messagesLimit">
+          Siguiente
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== CAMPAIGNS TAB ==================== -->
+    <div *ngIf="activeTab === 'campaigns'" class="campaigns-section">
+      <!-- Filter -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Estado:</label>
+          <select [(ngModel)]="campaignStatusFilter" (change)="onCampaignStatusFilterChange()" class="filter-select">
+            <option value="all">Todos</option>
+            <option value="draft">Borrador</option>
+            <option value="scheduled">Programada</option>
+            <option value="sending">Enviando</option>
+            <option value="completed">Completada</option>
+            <option value="cancelled">Cancelada</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Campaigns Grid -->
+      <div class="campaigns-grid" *ngIf="!campaignsLoading && getFilteredCampaigns().length > 0">
+        <div *ngFor="let campaign of getFilteredCampaigns()" class="campaign-card">
+          <div class="campaign-header">
+            <h3>{{ campaign.nombre }}</h3>
+            <span class="status-badge" [class]="getCampaignStatusClass(campaign.estado)">
+              {{ getCampaignStatusText(campaign.estado) }}
+            </span>
+          </div>
+          
+          <p class="campaign-description" *ngIf="campaign.descripcion">
+            {{ campaign.descripcion }}
+          </p>
+
+          <div class="campaign-stats">
+            <div class="stat">
+              <i class="fas fa-users"></i>
+              <span>{{ campaign.total_recipients }} destinatarios</span>
+            </div>
+            <div class="stat" *ngIf="campaign.sent_count > 0">
+              <i class="fas fa-check-circle"></i>
+              <span>{{ campaign.sent_count }} enviados</span>
+            </div>
+            <div class="stat" *ngIf="campaign.failed_count > 0">
+              <i class="fas fa-exclamation-circle"></i>
+              <span>{{ campaign.failed_count }} fallidos</span>
+            </div>
+          </div>
+
+          <div class="campaign-meta">
+            <div class="meta-item">
+              <i [class]="getMessageIcon(campaign.tipo)"></i>
+              <span>{{ campaign.tipo === 'both' ? 'WhatsApp y Email' : campaign.tipo === 'whatsapp' ? 'WhatsApp' : 'Email' }}</span>
+            </div>
+            <div class="meta-item" *ngIf="campaign.created_at">
+              <i class="fas fa-calendar"></i>
+              <span>{{ formatDate(campaign.created_at) }}</span>
+            </div>
+          </div>
+
+          <div class="campaign-actions">
+            <button 
+              class="btn-secondary btn-sm"
+              (click)="viewCampaignDetails(campaign)">
+              <i class="fas fa-eye"></i>
+              Ver Detalles
+            </button>
+            <button 
+              *ngIf="campaign.estado === 'draft' || campaign.estado === 'scheduled'"
+              class="btn-primary btn-sm"
+              (click)="sendCampaign(campaign.id)">
+              <i class="fas fa-paper-plane"></i>
+              Enviar
+            </button>
+            <button 
+              *ngIf="campaign.estado === 'scheduled' || campaign.estado === 'sending'"
+              class="btn-danger btn-sm"
+              (click)="cancelCampaign(campaign.id)">
+              <i class="fas fa-times"></i>
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="campaignsLoading" class="loading-state">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Cargando campañas...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!campaignsLoading && getFilteredCampaigns().length === 0" class="empty-state">
+        <i class="fas fa-bullhorn"></i>
+        <p>No hay campañas para mostrar</p>
+        <button class="btn-primary" (click)="openBulkMessageModal()">
+          <i class="fas fa-plus"></i>
+          Crear Campaña
+        </button>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" *ngIf="!campaignsLoading && campaigns.length > 0">
+        <button class="btn-secondary" (click)="prevCampaignsPage()" [disabled]="campaignsPage === 0">
+          <i class="fas fa-chevron-left"></i>
+          Anterior
+        </button>
+        <span class="page-info">Página {{ campaignsPage + 1 }}</span>
+        <button class="btn-secondary" (click)="nextCampaignsPage()" [disabled]="campaigns.length < campaignsLimit">
+          Siguiente
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== STATS TAB ==================== -->
+    <div *ngIf="activeTab === 'stats'" class="stats-section">
+      <div *ngIf="!statsLoading && stats" class="stats-grid">
+        <!-- Total Messages -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="stat-content">
+            <h3>{{ stats.total }}</h3>
+            <p>Total de Mensajes</p>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <div class="stat-content">
+            <h3>{{ stats.whatsapp_count }}</h3>
+            <p>Mensajes WhatsApp</p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #0088cc 0%, #005f99 100%);">
+            <i class="fas fa-at"></i>
+          </div>
+          <div class="stat-content">
+            <h3>{{ stats.email_count }}</h3>
+            <p>Mensajes Email</p>
+          </div>
+        </div>
+
+        <!-- Sent -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-content">
+            <h3>{{ stats.sent_count + stats.delivered_count }}</h3>
+            <p>Mensajes Exitosos</p>
+          </div>
+        </div>
+
+        <!-- Failed -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+            <i class="fas fa-exclamation-circle"></i>
+          </div>
+          <div class="stat-content">
+            <h3>{{ stats.failed_count }}</h3>
+            <p>Mensajes Fallidos</p>
+          </div>
+        </div>
+
+        <!-- Success Rate -->
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #F97316 0%, #ea580c 100%);">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="stat-content">
+            <h3>{{ getSuccessRate() }}%</h3>
+            <p>Tasa de Éxito</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="statsLoading" class="loading-state">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Cargando estadísticas...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!statsLoading && !stats" class="empty-state">
+        <i class="fas fa-chart-bar"></i>
+        <p>No hay estadísticas disponibles</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TODO: Add Bulk Message Modal Component -->
+<div *ngIf="showBulkMessageModal" class="modal-placeholder">
+  <div class="placeholder-content">
+    <h3>Mensaje Masivo</h3>
+    <p>Esta funcionalidad estará disponible próximamente</p>
+    <button class="btn-primary" (click)="closeBulkMessageModal()">Cerrar</button>
+  </div>
+</div>

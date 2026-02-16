@@ -78,6 +78,8 @@
 }
 
 .action-button.edit-button:hover { color: var(--orange-500); }
+.action-button.message-button:hover { color: #25D366; } /* WhatsApp green */
+.action-button.view-button:hover { color: var(--primary-color); }
 
 .table-toolbar {
     margin-bottom: 20px;

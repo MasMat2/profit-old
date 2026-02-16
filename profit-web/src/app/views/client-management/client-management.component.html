@@ -36,6 +36,7 @@
             <td>{{ client.fecha_inscripcion | date:'yyyy-MM-dd' }}</td>
             <td><span class="status" [ngClass]="'Activo'">Activo</span></td>
             <td class="actions">
+              <button class="action-button message-button" (click)="openMessageModal(client)" title="Enviar Mensaje"><i class="fas fa-paper-plane"></i></button>
               <button class="action-button view-button" (click)="viewClientContract()" title="Ver Contrato"><i class="fas fa-file-contract"></i></button>
               <button class="action-button edit-button" (click)="openModal(client.email)" title="Editar Cliente"><i class="fas fa-pen-to-square"></i></button>
             </td>
@@ -64,4 +65,15 @@
 
   <app-client-detail
   [email]="selectedClientEmail"></app-client-detail>
-</app-shared-modal> 
+</app-shared-modal>
+
+<!-- Message Modal -->
+<app-send-message-modal
+  *ngIf="showMessageModal && selectedClientForMessage"
+  [clientId]="selectedClientForMessage.id"
+  [clientName]="selectedClientForMessage.first_name + ' ' + selectedClientForMessage.last_name"
+  [clientEmail]="selectedClientForMessage.email"
+  [clientPhone]="selectedClientForMessage.phone"
+  (close)="closeMessageModal()"
+  (messageSent)="onMessageSent()">
+</app-send-message-modal> 

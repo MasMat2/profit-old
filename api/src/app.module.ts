@@ -11,10 +11,12 @@ import { BusinessInfoService } from './services/business-info.service';
 import { UsersController } from './controllers/users.controller';
 import { UsersService } from './services/users.service';
 import { PaymentsService } from './services/payments.service';
+import { CommunicationController } from './controllers/communication.controller';
+import { CommunicationService } from './services/communication.service';
 
 @Module({
   imports: [ConfigModule.forRoot()],
-  controllers: [CategoryController, PlansController, ClientController, PaymentsController, MembershipsController, BusinessInfoController, UsersController],
-  providers: [PrismaService, BusinessInfoService, UsersService, PaymentsService],
+  controllers: [CategoryController, PlansController, ClientController, PaymentsController, MembershipsController, BusinessInfoController, UsersController, CommunicationController],
+  providers: [PrismaService, BusinessInfoService, UsersService, PaymentsService, CommunicationService],
 })
 export class AppModule {}
