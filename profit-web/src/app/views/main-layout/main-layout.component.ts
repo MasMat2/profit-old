@@ -1,28 +1,21 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterOutlet, RouterModule } from '@angular/router';
 import { Renderer2 } from '@angular/core';
-
-interface MenuSection {
-  title: string;
-  items: MenuItem[];
-}
-
-interface MenuItem {
-  id: string;
-  name: string;
-  icon?: string;
-  children?: MenuItem[];
-}
+import { CommonModule } from '@angular/common';
+import { MENU_CONFIG, MenuSection, MenuItem } from '../../config/menu.config';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [CommonModule],
+  imports: [
+    RouterOutlet,
+    CommonModule,
+    RouterModule,
+  ],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.scss']
 })
-export class MainLayoutComponent {
+export class MainLayoutComponent implements OnInit {
   title = 'profit-web';
 
   activeMenu: string | null = null;
@@ -33,48 +26,9 @@ export class MainLayoutComponent {
 
   isLoggedIn = false;
 
-  menuSections: MenuSection[] = [
-    {
-      title: 'PRINCIPAL',
-      items: [
-        { id: 'dashboard', name: 'Estadísticas', icon: 'fas fa-chart-line' },
-        { id: 'administration', name: 'Administración', icon: 'fas fa-building' },
-        { id: 'access-monitor', name: 'Monitor de Acceso', icon: 'fas fa-video' }
-      ]
-    },
-    {
-      title: 'GESTIÓN',
-      items: [
-        { 
-          id: 'plans-accordion', 
-          name: 'Planes y Clases', 
-          icon: 'fas fa-layer-group',
-          children: [
-            { id: 'category-plans', name: 'Categoría/Planes' },
-            { id: 'classes', name: 'Clases' }
-          ]
-        },
-        { 
-          id: 'clients-accordion', 
-          name: 'Clientes', 
-          icon: 'fas fa-users',
-          children: [
-            { id: 'enroll-client', name: 'Inscribir Cliente' },
-            { id: 'client-management', name: 'Gestionar Clientes' },
-            { id: 'memberships-management', name: 'Gestión de Membresías' }
-          ]
-        }
-      ]
-    },
-    {
-      title: 'INVENTARIO Y VENTAS',
-      items: [
-        { id: 'products', name: 'Productos y Stock', icon: 'fas fa-box-open' },
-        { id: 'point-of-sale', name: 'Punto de Venta', icon: 'fas fa-cash-register' },
-        { id: 'user-cart', name: 'Carrito de Usuario', icon: 'fas fa-shopping-cart' }
-      ]
-    }
-  ];
+  selectedComponent: string = 'dashboard';
+
+  menuSections: MenuSection[] = MENU_CONFIG;
 
   constructor(private router: Router, private renderer: Renderer2) {
     // Revisa si ya existe una sesión al cargar la app
@@ -91,14 +45,46 @@ export class MainLayoutComponent {
     } else {
       this.renderer.setAttribute(document.body, 'data-theme', 'light');
     }
+
+    this.loadMenuState();
   }
 
 
-  selectComponent(componentId: string) {
+  selectComponent(componentName: string) {
+    this.selectedComponent = componentName;
+    this.activeMenu = componentName;
+
+    // Lógica para cerrar otros acordeones
+    Object.keys(this.accordions).forEach(key => {
+      const section = this.menuSections.find(s => s.items.some(i => i.id === key));
+      const item = section?.items.find(i => i.id === key);
+      if (item && item.children && !item.children.some(c => c.id === componentName)) {
+        // this.accordions[key] = false;
+      }
+    });
+
+    // guardar el estado del menu
+    localStorage.setItem("selectedComponent", componentName);
+    
+  }
+
+  loadMenuState() {
+    const savedAccordion = localStorage.getItem("selectedAccordion");
+    if (savedAccordion) {
+      this.toggleAccordion(savedAccordion);
+    }
+
+
+    const savedComponent = localStorage.getItem("selectedComponent");
+    if (savedComponent) {
+      this.selectComponent(savedComponent);
+    }
   }
 
   toggleAccordion(componentId: string) {
     this.accordions[componentId] = !this.accordions[componentId];
+    // guardar el estado del menu
+    localStorage.setItem("selectedAccordion", componentId);
   }
 
   toggleTheme(): void {
