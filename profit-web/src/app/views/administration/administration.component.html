@@ -1,0 +1,136 @@
+<div class="administration-container">
+  <div class="content-header">
+    <h1>Administración</h1>
+    <p class="subtitle">Configuración de información del negocio</p>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    <i class="fas fa-check-circle"></i> {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="business-info-card">
+    <div class="card-header">
+      <h2>INFORMACIÓN DEL NEGOCIO</h2>
+    </div>
+
+    <div class="card-content">
+      <form>
+        <div class="form-row">
+          <div class="logo-upload-section">
+            <label class="upload-label">Logo del Negocio</label>
+            <div class="logo-preview-container">
+              <div class="logo-preview" [class.has-image]="logoPreview">
+                <img *ngIf="logoPreview" [src]="logoPreview" alt="Logo preview">
+                <div *ngIf="!logoPreview" class="placeholder-content">
+                  <i class="fas fa-image"></i>
+                  <p>Dale clic sobre el área del<br>logotipo para seleccionar la<br>imagen.</p>
+                </div>
+              </div>
+              <input type="file" id="logo-upload" accept="image/*" (change)="onLogoSelect($event)" hidden>
+              <button type="button" class="btn-upload" (click)="logoUpload.click()">
+                <i class="fas fa-upload"></i> Seleccionar Imagen
+              </button>
+              <input #logoUpload type="file" accept="image/*" (change)="onLogoSelect($event)" hidden>
+            </div>
+          </div>
+
+          <div class="form-fields">
+            <div class="form-group">
+              <label for="businessName">Nombre del Negocio</label>
+              <input 
+                type="text" 
+                id="businessName" 
+                [(ngModel)]="businessInfo.businessName"
+                name="businessName"
+                placeholder="NOMBRE DE SU NEGOCIO"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="address">Dirección</label>
+              <input 
+                type="text" 
+                id="address" 
+                [(ngModel)]="businessInfo.address"
+                name="address"
+                placeholder="DIRECCION"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="colony">Colonia</label>
+              <input 
+                type="text" 
+                id="colony" 
+                [(ngModel)]="businessInfo.colony"
+                name="colony"
+                placeholder="COLONIA"
+              >
+            </div>
+
+            <div class="form-row-inline">
+              <div class="form-group">
+                <label for="city">Ciudad</label>
+                <input 
+                  type="text" 
+                  id="city" 
+                  [(ngModel)]="businessInfo.city"
+                  name="city"
+                  placeholder="CIUDAD, ESTADO"
+                >
+              </div>
+              <div class="form-group">
+                <label for="state">Estado</label>
+                <input 
+                  type="text" 
+                  id="state" 
+                  [(ngModel)]="businessInfo.state"
+                  name="state"
+                  placeholder="ESTADO"
+                >
+              </div>
+            </div>
+
+            <div class="form-row-inline">
+              <div class="form-group">
+                <label for="phone">Teléfonos</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  [(ngModel)]="businessInfo.phone"
+                  name="phone"
+                  placeholder="MI TELEFONO"
+                >
+              </div>
+              <div class="form-group form-group-small">
+                <label for="branchNumber">Número de Sucursal</label>
+                <input 
+                  type="number" 
+                  id="branchNumber" 
+                  [(ngModel)]="businessInfo.branchNumber"
+                  name="branchNumber"
+                  min="1"
+                >
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-primary" (click)="saveBusinessInfo()" [disabled]="isLoading">
+            <i class="fas fa-save"></i> {{ isLoading ? 'Guardando...' : 'Guardar Información' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

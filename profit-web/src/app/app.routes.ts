@@ -5,10 +5,9 @@ import { MainLayoutComponent } from './views/main-layout/main-layout.component';
 export const routes: Routes = [
   {
     path: '',
-    component: MainLayoutComponent,
+    loadChildren: () => import('./views/main-layout/main-layout.routes').then(m => m.MAIN_LAYOUT_ROUTES)
   }
 ];
-
 
 @NgModule({
     imports: [RouterModule.forRoot(routes, { useHash: true })],
